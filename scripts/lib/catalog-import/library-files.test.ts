@@ -48,6 +48,25 @@ describe('reviewed library import boundaries', () => {
     expect(() => transformLibraryFile(raw, { ...file, replacements: [['missing', 'replacement']] })).toThrow('Missing import transformation');
   });
 
+  it('keeps the upstream Maps demo key out of the preview and catalog', () => {
+    const raw = [
+      "const GOOGLE_MAPS_API_KEY = 'fixture-only';",
+      '',
+      'export default function GoogleMaps() {',
+      "  if (typeof window !== 'undefined') load(`?key=${GOOGLE_MAPS_API_KEY}`);",
+      '  return <Autocomplete filterOptions={(x) => x} options={options} />;',
+      '}',
+    ].join('\n');
+    const file = { path: 'GoogleMaps.tsx', upstreamPath: 'docs/data/material/components/autocomplete/GoogleMaps.tsx',
+      sha256: sha256(raw), transform: 'copy' as const, replacements: [] };
+    const content = transformLibraryFile(raw, file);
+    expect(content).not.toContain('fixture-only');
+    expect(content).toContain('if (apiKey &&');
+    expect(content).toContain('options={apiKey ? options : fakeAnswer.p}');
+    const changed = raw.replace('const GOOGLE_MAPS_API_KEY', 'const NEW_KEY');
+    expect(() => transformLibraryFile(changed, { ...file, sha256: sha256(changed) })).toThrow('Unexpected MUI Maps key declaration');
+  });
+
   it('requires every copied alias and external package to be supplied', () => {
     expect(() => validateLibraryImports([{ path: 'components/demo.tsx', content: 'import { Input } from "@/components/input";' }], [])).toThrow('Unresolved copied import');
     expect(() => validateLibraryImports([{ path: 'components/demo.tsx', content: 'import { Input } from "unexpected-package";' }], [])).toThrow('Undeclared package');
