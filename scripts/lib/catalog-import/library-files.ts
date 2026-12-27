@@ -2,9 +2,28 @@ import type { LibraryConfig } from './library-config.js';
 import { invariant, sha256 } from './security.js';
 import { imports, mantineRuntime, mantineTemplate, previewExport, sourceFile } from './source-ast.js';
 
+export const muiMapsPath = 'docs/data/material/components/autocomplete/GoogleMaps.tsx';
+export const muiMapsTransformation = 'Removed the MUI demo key. Uses sample locations unless an apiKey prop is supplied.';
+
+function removeMuiMapsKey(raw: string) {
+  // The pinned upstream demo ships a key for mui.com. Never copy it into our builds.
+  const declaration = /^(?:\/\/[^\n]*\n)*const GOOGLE_MAPS_API_KEY = '[^'\n]+';\n\n/m;
+  invariant(declaration.test(raw), 'Unexpected MUI Maps key declaration');
+  const content = raw.replace(declaration, '')
+    .replace('function GoogleMaps()', 'function GoogleMaps({ apiKey }: { apiKey?: string })')
+    .replace("if (typeof window !== 'undefined')", "if (apiKey && typeof window !== 'undefined')")
+    .replace('key=${GOOGLE_MAPS_API_KEY}', 'key=${encodeURIComponent(apiKey)}')
+    .replace('if (!loaded)', 'if (!apiKey || !loaded)')
+    .replace('[value, inputValue, loaded]', '[value, inputValue, loaded, apiKey]')
+    .replace('filterOptions={(x) => x}', 'filterOptions={apiKey ? (x) => x : undefined}')
+    .replace('options={options}', 'options={apiKey ? options : fakeAnswer.p}');
+  invariant(!content.includes('GOOGLE_MAPS_API_KEY'), 'Unexpected MUI Maps key reference');
+  return content;
+}
+
 export function transformLibraryFile(raw: string, file: LibraryConfig['components'][number]['files'][number]) {
   invariant(sha256(raw) === file.sha256, `Upstream integrity mismatch: ${file.upstreamPath}`);
-  let content = raw;
+  let content = file.upstreamPath === muiMapsPath ? removeMuiMapsKey(raw) : raw;
   if(file.transform==='shadcn-style') content='@reference "./rendyn-theme.css";\n'+raw;
   if(file.transform==='shadcn-theme') {
     const theme=raw.match(/@theme inline \{[^}]+\}/)?.[0];
