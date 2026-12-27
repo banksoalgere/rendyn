@@ -2,7 +2,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { librariesSchema, type LibraryConfig } from './lib/catalog-import/library-config.js';
-import { transformLibraryFile, validateLibraryImports } from './lib/catalog-import/library-files.js';
+import { muiMapsPath, muiMapsTransformation, transformLibraryFile, validateLibraryImports } from './lib/catalog-import/library-files.js';
 import { assertStandardMitLicense } from './lib/catalog-import/license.js';
 import { buildMetadata } from './lib/catalog-import/metadata.js';
 import { createComponentManifest } from './lib/catalog-import/component-manifest.js';
@@ -92,7 +92,9 @@ export async function runLibraryImports() {
         }
         const content = transformLibraryFile(raw, file);
         files.push({ path: file.path, type: file.type ?? 'component', content, sha256: sha256(content), upstreamPath: file.upstreamPath,
-          upstreamSha256: file.sha256, transformation: `Pinned ${file.transform}; exact import rewrites recorded in source/${config.id}/PROVENANCE.json.` });
+          upstreamSha256: file.sha256, transformation: file.upstreamPath === muiMapsPath
+            ? muiMapsTransformation
+            : `Pinned ${file.transform}; exact import rewrites recorded in source/${config.id}/PROVENANCE.json.` });
       }
       const dependencies = component.dependencies ?? config.dependencies;
       const examples = component.examples ?? [{slug:'default',name:'Default',path:component.files[0].path,exportName:component.exportName}];

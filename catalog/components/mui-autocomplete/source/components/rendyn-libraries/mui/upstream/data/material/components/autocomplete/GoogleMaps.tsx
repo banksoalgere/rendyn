@@ -14,10 +14,6 @@ import parse from 'autosuggest-highlight/parse';
 // import throttle from 'lodash/throttle';
 import { debounce } from '@mui/material/utils';
 
-// This key was created specifically for the demo in mui.com.
-// You need to create a new one for your application.
-const GOOGLE_MAPS_API_KEY = 'AIzaSyC3aviU6KHXAjoSnxcw6qbOhjnFctbxPkE';
-
 const useEnhancedEffect =
   typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
@@ -125,14 +121,14 @@ const fetch = debounce(
 const emptyOptions = [] as any;
 let sessionToken: any;
 
-export default function GoogleMaps() {
+export default function GoogleMaps({ apiKey }: { apiKey?: string }) {
   const [value, setValue] = React.useState<PlaceType | null>(null);
   const [inputValue, setInputValue] = React.useState('');
   const [options, setOptions] = React.useState<readonly PlaceType[]>(emptyOptions);
   const callbackId = React.useId().replace(/[^\w]/g, '');
   const [loaded, setLoaded] = React.useState(false);
 
-  if (typeof window !== 'undefined') {
+  if (apiKey && typeof window !== 'undefined') {
     if (!document.querySelector('#google-maps')) {
       const GOOGLE_NAMESPACE = '_google_callback';
       const globalContext =
@@ -143,7 +139,7 @@ export default function GoogleMaps() {
       };
 
       const script = loadScript(
-        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places&loading=async&callback=${GOOGLE_NAMESPACE}.${callbackId}`,
+        `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&loading=async&callback=${GOOGLE_NAMESPACE}.${callbackId}`,
         document.querySelector('head')!,
       );
       script.id = 'google-maps';
@@ -153,7 +149,7 @@ export default function GoogleMaps() {
   }
 
   useEnhancedEffect(() => {
-    if (!loaded) {
+    if (!apiKey || !loaded) {
       return undefined;
     }
 
@@ -196,7 +192,7 @@ export default function GoogleMaps() {
     return () => {
       active = false;
     };
-  }, [value, inputValue, loaded]);
+  }, [value, inputValue, loaded, apiKey]);
 
   return (
     <Autocomplete
@@ -204,11 +200,11 @@ export default function GoogleMaps() {
       getOptionLabel={(option) =>
         typeof option === 'string' ? option : option.description
       }
-      filterOptions={(x) => x}
+      filterOptions={apiKey ? (x) => x : undefined}
       slots={{
         paper: CustomPaper,
       }}
-      options={options}
+      options={apiKey ? options : fakeAnswer.p}
       autoComplete
       includeInputInList
       filterSelectedOptions
