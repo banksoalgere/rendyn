@@ -1,4 +1,4 @@
-import { guides as resources } from '../../lib/guides';
+import { guides as resources, type Guide } from '../../lib/guides';
 
 function ResourceVisual({ accent }: { accent: string }) {
   if (accent === 'vibe-website') {
@@ -51,7 +51,7 @@ function ResourceVisual({ accent }: { accent: string }) {
   );
 }
 
-function ResourceCard({ resource }: { resource: Resource }) {
+function ResourceCard({ resource }: { resource: Guide }) {
   const content = (
     <>
       <div className="resource-visual" aria-hidden="true">

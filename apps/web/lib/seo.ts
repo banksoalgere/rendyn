@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { catalogueEntries, type CatalogueEntry } from './catalogue';
 import { getComponentEditorial } from './component-editorial';
+import { componentHref } from './catalogue-search';
 
 export const siteOrigin = 'https://rendyn.dev';
 export const siteName = 'Rendyn';
@@ -32,7 +33,7 @@ export function pageMetadata(title: string, description: string, path: string): 
 }
 
 // These components share display names but offer different interactions.
-// Describe those differences without changing their established public URLs.
+// Describe those differences in component search results.
 const componentSearchNames: Record<string, string> = {
   marquee: 'Marquee with Pause on Hover',
   'magicui-marquee': 'Infinite Media Marquee',
@@ -55,7 +56,7 @@ export function componentMetadata(component: CatalogueEntry): Metadata {
   return pageMetadata(
     editorial?.title ?? `${name} React Component | Rendyn`,
     editorial?.description ?? `Try the ${name} React component. Explore its live preview, usage and dependencies, then adapt it with your AI coding agent.`,
-    `/components/${component.publicSlug}`,
+    componentHref(component.publicSlug),
   );
 }
 

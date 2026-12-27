@@ -31,7 +31,7 @@ function Surface({ kind }: { kind: SurfaceKind }) {
 }
 
 /** Compact compositions of the catalogue primitives, sized for the homepage frame. */
-export function HomeCarouselPreview() {
+export function HomeCarouselPreview({ compact = false }: { compact?: boolean } = {}) {
   const [variant, setVariant] = useState<'concave' | 'convex'>('concave');
 
   return (
@@ -41,7 +41,7 @@ export function HomeCarouselPreview() {
       }} variant="segment">
         <TabsList><TabsTrigger value="concave">Concave</TabsTrigger><TabsTrigger value="convex">Convex</TabsTrigger></TabsList>
       </Tabs>
-      <CylinderCarousel variant={variant} itemSize={150} visibleItems={3} height={220} autoRotate autoRotateSpeed={0.16} className={styles.carouselTrack}>
+      <CylinderCarousel variant={variant} itemSize={compact ? 104 : 150} visibleItems={3} height={compact ? 128 : 220} autoRotate autoRotateSpeed={0.16} className={styles.carouselTrack}>
         {surfaces.map(({ id }) => <div className={styles.orb} key={id}><Surface kind={id} /></div>)}
       </CylinderCarousel>
       <p className={styles.hint}>Drag or use the arrow keys</p>
@@ -49,12 +49,12 @@ export function HomeCarouselPreview() {
   );
 }
 
-export function HomeShaderPreview() {
+export function HomeShaderPreview({ compact = false }: { compact?: boolean } = {}) {
   const [active, setActive] = useState<SurfaceKind>('mesh');
 
   return (
     <div className={styles.shader}>
-      <div className={styles.shaderCanvas}><Surface key={active} kind={active} /></div>
+      <div className={styles.shaderCanvas} style={compact ? { height: 135 } : undefined}><Surface key={active} kind={active} /></div>
       <Tabs value={active} onValueChange={(value) => {
         const next = surfaces.find(({ id }) => id === value);
         if (next) setActive(next.id);

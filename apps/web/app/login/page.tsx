@@ -65,6 +65,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
         <EmailSignInForm configured={configured} returnTo={returnTo} title={returnTo.startsWith('/app/mcp') || returnTo.startsWith('/oauth/') ? 'Give your agent taste.' : undefined} />
         <p className={styles.finePrint}>Create a free account or sign in to connect MCP. No card or subscription needed. Browsing and copying components needs no account.</p>
+        <p className={styles.finePrint}><a className="underline" href="/privacy">Privacy</a> · <a className="underline" href="/terms">Terms</a> · <a className="underline" href="#privacy-preferences">Privacy preferences</a></p>
       </section>
     </main>
   );

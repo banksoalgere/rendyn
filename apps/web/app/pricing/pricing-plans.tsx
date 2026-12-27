@@ -12,7 +12,7 @@ const options = [
   {
     name: 'Connect your agent',
     description: 'Give your agent taste. The best way to use Rendyn is through MCP.',
-    href: '/login?next=%2Fapp%2Fmcp',
+    href: '/mcp/setup',
     action: 'Connect to MCP',
     features: ['Everything in the catalogue', 'Component search inside your project', 'Preview images for your agent', 'Complete source and dependencies through MCP'],
     recommended: true,

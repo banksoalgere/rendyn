@@ -5,10 +5,7 @@ import styles from './site-shell.module.css';
 const navigation = [
   { href: '/', id: 'product', label: 'Overview' },
   { href: '/components', id: 'catalogue', label: 'Components' },
-  { href: '/#how-it-works', id: 'how-it-works', label: 'How it works' },
-  { href: '/pricing', id: 'pricing', label: 'Free access' },
-  { href: '/guides', id: 'resources', label: 'Guides' },
-];
+] as const;
 
 type NavigationId = (typeof navigation)[number]['id'];
 
@@ -33,8 +30,8 @@ export function SiteHeader({ activeSection }: SiteHeaderProps = {}) {
       </nav>
       <div className={styles.actions}>
         <a className={styles.signIn} href="/login?next=%2Fapp%2Fmcp">Sign in</a>
-        <a className={styles.trial} href="/login?next=%2Fapp%2Fmcp">Connect to MCP</a>
-        <MobileMenu activeSection={activeSection} />
+        <a className={styles.trial} href="/mcp/setup">Connect to MCP</a>
+        <MobileMenu activeSection={activeSection} links={navigation} />
       </div>
     </header>
   );

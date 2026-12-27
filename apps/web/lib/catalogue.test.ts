@@ -11,6 +11,12 @@ describe('public component catalogue', () => {
     expect(slugs.some((slug) => /^(beui|kibo|magicui)-/.test(slug))).toBe(false);
   });
 
+  it('labels variants by source without changing their public URLs', () => {
+    const variants = catalogueEntries.filter(entry => entry.publicSlug.startsWith('marquee'));
+    expect(variants.map(entry => entry.displayName)).toEqual(['Marquee · beUI', 'Marquee · Magic UI', 'Marquee · Kibo UI']);
+    expect(new Set(catalogueEntries.map(entry => entry.displayName)).size).toBe(catalogueEntries.length);
+  });
+
   it('provides crawlable pages for representative catalogue entries', () => {
     expect(findCatalogueEntry('approval-card')?.name).toBe('Approval Card');
     expect(findCatalogueEntry('kanban')?.name).toBe('Kanban');

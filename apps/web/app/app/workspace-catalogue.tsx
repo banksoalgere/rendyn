@@ -50,7 +50,7 @@ export function WorkspaceCatalogue({ components, initialFilters, savedOnly = fal
       <span role="status" aria-live="polite">{savedOnly && !ready ? 'Loading saves…' : `${matches.length.toLocaleString('en-GB')} components`}</span>
     </div>
     <div id="workspace-results">
-      <CatalogueBrowser components={matches} basePath="/app/components" action={component => <button type="button" className={styles.saveButton} disabled={!ready} aria-label={`${savedSet.has(component.publicSlug) ? 'Unsave' : 'Save'} ${component.name}`} aria-pressed={savedSet.has(component.publicSlug)} onClick={() => toggleSaved(component.publicSlug)}><WorkspaceIcon name="bookmark" /></button>} />
+      <CatalogueBrowser components={matches} action={component => <button type="button" className={styles.saveButton} disabled={!ready} aria-label={`${savedSet.has(component.publicSlug) ? 'Unsave' : 'Save'} ${component.name}`} aria-pressed={savedSet.has(component.publicSlug)} onClick={() => toggleSaved(component.publicSlug)}><WorkspaceIcon name="bookmark" /></button>} />
       {matches.length === 0 && (ready || !savedOnly) && <div className={styles.emptyState}><WorkspaceIcon name={savedOnly ? 'bookmark' : 'grid'} /><h2>{savedOnly && !filters.query && filters.category === 'all' ? 'Your next favourite goes here.' : 'No components found.'}</h2><p>{savedOnly ? 'Save components with the bookmark button, or try a different search.' : 'Try another component name or interaction, or search all categories.'}</p>{savedOnly ? <a className={styles.primaryButton} href="/app">Browse components</a> : <button className={styles.secondaryButton} type="button" onClick={() => update({ query: '', category: 'all', page: 1 })}>Reset search</button>}</div>}
     </div>
 

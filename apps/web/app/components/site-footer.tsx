@@ -5,7 +5,7 @@ import styles from './site-shell.module.css';
 const footerGroups = [
   {
     title: 'Product',
-    links: [['Overview', '/'], ['Components', '/components'], ['How it works', '/#how-it-works'], ['Free access', '/pricing']],
+    links: [['Overview', '/'], ['Components', '/components'], ['MCP setup', '/mcp/setup'], ['Free access', '/pricing']],
   },
   {
     title: 'Explore',
@@ -15,18 +15,8 @@ const footerGroups = [
     title: 'Resources',
     links: [
       ['All guides', '/guides'],
-      ['ChatGPT app design', '/blog/how-to-design-an-app-with-chatgpt'],
-      ['ChatGPT website design', '/guides/how-to-design-a-website-with-chatgpt'],
-      ['Cursor website design', '/guides/how-to-build-a-good-looking-website-with-cursor'],
-      ['Cursor design workflow', '/guides/cursor-design'],
-      ['Cursor templates', '/blog/best-cursor-templates'],
-      ['Claude Code design', '/guides/how-to-make-claude-code-better-at-design'],
-      ['Claude Code website design', '/guides/how-to-design-a-website-with-claude-code'],
-      ['Claude Code templates', '/blog/best-claude-code-templates'],
-      ['Codex design', '/guides/how-to-make-codex-better-at-design'],
-      ['Vibe coding design', '/guides/vibe-coding-design'],
-      ['Vibe coding website', '/guides/how-to-build-a-website-with-vibe-coding'],
-      ['Vibe coding templates', '/guides/vibe-coding-templates'],
+      ['Connect Rendyn to Claude', '/mcp/claude'],
+      ['Blog', '/blog'],
     ],
   },
 ];
@@ -40,7 +30,7 @@ export function FinalCallToAction() {
         <p>The best way to use Rendyn is through MCP. Give your agent the catalogue, previews and complete source, right where you build. Free, with no card needed.</p>
         <div>
           <a className="button" href="/components">Browse components <span aria-hidden="true">↗</span></a>
-          <a className="button button--cream" href="/login?next=%2Fapp%2Fmcp">Connect to MCP</a>
+          <a className="button button--cream" href="/mcp/setup">Connect to MCP</a>
         </div>
       </div>
     </section>
@@ -65,7 +55,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className={styles.footerBottom}><span>© 2026 Rendyn</span><span>React · TypeScript · Tailwind</span></div>
+      <div className={styles.footerBottom}><span>© 2026 Rendyn</span><a href="/privacy">Privacy</a><a href="/terms">Terms of Service</a><a href="#privacy-preferences">Privacy preferences</a><span>React · TypeScript · Tailwind</span></div>
       </div>
     </footer>
   );

@@ -10,14 +10,14 @@ import styles from './templates.module.css';
 import { FinalCallToAction } from '../../components/site-footer';
 import { CopyTemplate } from './copy-template';
 
-const pageTitle = 'Claude Code Website Templates & UI Starters (2026)';
-const pageDescription = 'Choose Claude Code website templates for landing pages, SaaS dashboards and React UI, with source comparisons, build recipes and a starter CLAUDE.md.';
+const pageTitle = 'Claude Code Templates: CLAUDE.md, Skills & UI Recipes | Rendyn';
+const pageDescription = 'Set up Claude Code with a focused CLAUDE.md, reusable skills and React UI recipes. Separate project instructions from the starter repository and backend.';
 const articleUrl = 'https://rendyn.dev/blog/best-claude-code-templates';
 
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
-  keywords: ['Claude Code website templates', 'Claude Code landing page templates', 'Claude Code dashboard starter', 'Claude Code React UI', 'CLAUDE.md template'],
+  keywords: ['Claude Code templates', 'CLAUDE.md template', 'Claude Code skills', 'Claude Code React UI'],
   alternates: { canonical: '/blog/best-claude-code-templates' },
   robots: {
     follow: true,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     authors: ['Rendyn editorial'],
     images: ['/og.png'],
-    modifiedTime: '2026-09-29',
+    modifiedTime: '2026-11-05',
     publishedTime: '2026-08-29',
     type: 'article',
     url: '/blog/best-claude-code-templates',
@@ -51,49 +51,11 @@ const articleSchema = {
   headline: pageTitle,
   description: pageDescription,
   datePublished: '2026-08-29',
-  dateModified: '2026-09-29',
+  dateModified: '2026-11-05',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Rendyn editorial' },
   publisher: { '@type': 'Organization', name: 'Rendyn', url: 'https://rendyn.dev' },
 };
-
-const websiteStarters = [
-  {
-    name: 'Vercel Templates',
-    href: 'https://vercel.com/templates',
-    fit: 'Landing pages, portfolios and framework examples',
-    format: 'Starter repositories; inspect the chosen stack',
-    limitation: 'Individual publishers set the licence and service requirements.',
-  },
-  {
-    name: 'Next.js SaaS Starter',
-    href: 'https://vercel.com/templates/next.js/next-js-saas-starter',
-    fit: 'An account-based product with a dashboard',
-    format: 'Next.js, Postgres, Drizzle, Stripe and shadcn/ui',
-    limitation: 'A learning foundation with demo assumptions to review, not a finished production app.',
-  },
-  {
-    name: 'Tailwind Plus Radiant',
-    href: 'https://tailwindcss.com/plus/templates/radiant/preview',
-    fit: 'A cohesive SaaS marketing website',
-    format: 'Paid Tailwind CSS and React website template',
-    limitation: 'Check the current licence and source requirements before purchasing.',
-  },
-  {
-    name: 'Astro Themes',
-    href: 'https://astro.build/themes/',
-    fit: 'Content-led websites, blogs and documentation',
-    format: 'Free and paid Astro themes',
-    limitation: 'Review each theme; React components require the appropriate integration.',
-  },
-  {
-    name: 'shadcn/ui Blocks',
-    href: 'https://ui.shadcn.com/blocks',
-    fit: 'A dashboard or account flow inside an existing React app',
-    format: 'Open-source page blocks with editable source',
-    limitation: 'A block supplies a UI pattern; your app supplies data and authorization.',
-  },
-];
 
 const picks = [
   {
@@ -221,7 +183,7 @@ Report the exact routes and interactions verified, plus what still needs backend
 Do not publish or deploy without approval.`;
 
 const toc = [
-  ['website-templates', 'Website starter comparison'],
+  ['website-templates', 'Repository vs instructions'],
   ['website-builds', 'Landing page and dashboard'],
   ['website-brief', 'Copy a website brief'],
   ['comparison', 'Skills and instruction picks'],
@@ -245,16 +207,16 @@ export default function BestClaudeCodeTemplatesPage() {
           <div className="editorial-summary-art grid-field" aria-hidden="true">
             <div className="template-orbit template-orbit--one" />
             <div className="template-orbit template-orbit--two" />
-            <span>Landing page</span>
-            <span>Dashboard</span>
-            <span>React UI</span>
+            <span>CLAUDE.md</span>
+            <span>Skills</span>
+            <span>UI recipes</span>
             <small>Source + project context + browser checks</small>
           </div>
           <div className="editorial-summary-copy">
             <p className="editorial-label">The short answer</p>
-            <h2 id="short-answer-heading">Choose a website starter for the page you need to build.</h2>
-            <p>Use a marketing template for a landing page, a SaaS starter for an account-based dashboard, or individual components inside an existing React app. Add a concise <code>CLAUDE.md</code> so Claude understands that codebase.</p>
-            <a href="#website-templates">Compare website starting points <span aria-hidden="true">↓</span></a>
+            <h2 id="short-answer-heading">Give Claude the context your repository needs.</h2>
+            <p>Start with a concise <code>CLAUDE.md</code> for build commands, architecture and project constraints. Add a skill when a task needs a reusable procedure, and use the React recipes below to make a UI brief concrete.</p>
+            <a href="#website-templates">Understand the three layers <span aria-hidden="true">↓</span></a>
           </div>
         </section>
 
@@ -274,15 +236,15 @@ export default function BestClaudeCodeTemplatesPage() {
               <small>Give your coding agent polished components, visual previews and complete source.</small>
               <a className="button" href="/components">Browse Rendyn <span aria-hidden="true">↗</span></a>
             </div>
-            <div className="sidebar-research"><i aria-hidden="true" /> <time dateTime="2026-09-29">Updated 29 September 2026</time></div>
+            <div className="sidebar-research"><i aria-hidden="true" /> <time dateTime="2026-11-05">Updated 5 November 2026</time></div>
           </aside>
 
           <div className="editorial-body guide-reading-body">
             <section className="article-section article-intro" aria-labelledby="overview-heading">
               <p className="article-overline">The practical view</p>
-              <h2 id="overview-heading">What should a Claude Code website template actually give you?</h2>
-              <p className="article-lede">Working routes, a visible design direction and source you can inspect. Claude Code can work with a normal website repository; it does not require a special Claude-branded theme. A landing-page starter and an application dashboard have different requirements, so choose by product scope and stack before adding agent configuration.</p>
-              <p>If you searched for a <code>CLAUDE.md</code> template, reusable skills or the Claude Code Templates CLI, go to the <a href="#comparison">six configuration resources</a> below. Those tools guide Claude&apos;s work; a source-code starter supplies the website. <a href="https://code.claude.com/docs/en/features-overview">Anthropic&apos;s feature overview</a> explains how project context, skills and plugins fit together.</p>
+              <h2 id="overview-heading">What should a Claude Code project template contain?</h2>
+              <p className="article-lede">Name the commands that actually run, the modules that own important behavior and the constraints a change must preserve. Use project instructions for stable facts, path-specific rules for local conventions and skills for procedures that need examples or supporting files. Keep credentials and temporary task state out of the instruction template.</p>
+              <p>For a <code>CLAUDE.md</code> template, reusable skills or the Claude Code Templates CLI, compare the <a href="#comparison">six configuration resources</a> below. Those tools guide Claude&apos;s work; a source-code starter supplies the website. <a href="https://code.claude.com/docs/en/features-overview">Anthropic&apos;s feature overview</a> explains how project context, skills and plugins fit together.</p>
               <div className="editorial-callout">
                 <span aria-hidden="true">✦</span>
                 <p><strong>One important update:</strong> custom commands now live under the skills model. Existing <code>.claude/commands/</code> files still work, but Anthropic recommends skills for new workflows because they can include supporting files and load when relevant.</p>
@@ -290,42 +252,10 @@ export default function BestClaudeCodeTemplatesPage() {
             </section>
 
             <section className="article-section" id="website-templates" aria-labelledby="website-heading">
-              <p className="article-overline">Source-code starting points</p>
-              <h2 id="website-heading">Compare Claude Code website templates by use case</h2>
-              <p className="article-lede">For a new website, shortlist a source repository that fits your framework, pages and data requirements. None of these needs a Claude-specific installer. Open the chosen project in Claude Code, run its documented development command, and map the architecture before adapting the UI.</p>
-              <div aria-label="Website starter comparison" className="comparison-table-wrap" role="region" tabIndex={0}>
-                <table className="template-table">
-                  <caption>Website source and page-block options for Claude Code</caption>
-                  <thead><tr><th scope="col">Starting point</th><th scope="col">Website job</th><th scope="col">Stack and access</th><th scope="col">What remains</th></tr></thead>
-                  <tbody>
-                    {websiteStarters.map((entry) => (
-                      <tr key={entry.name}>
-                        <th scope="row"><a href={entry.href}>{entry.name}</a></th>
-                        <td>{entry.fit}</td><td>{entry.format}</td><td>{entry.limitation}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="table-note">Public documentation and demos checked on 29 September 2026. These are source and scope comparisons; paid template source was not tested.</p>
-              <div className="website-choice-grid">
-                <article className="website-choice website-choice--purple">
-                  <span>Landing page</span><h3>Start with the story</h3>
-                  <p>Choose a marketing starter with the right visual rhythm. Verify the headline, real product demonstration and primary action before adding effects. A brochure site may not need database or billing setup.</p>
-                  <small>Preview: <a href="https://tailwindcss.com/plus/templates/radiant/preview">Tailwind Plus Radiant ↗</a></small>
-                </article>
-                <article className="website-choice website-choice--mint">
-                  <span>Dashboard</span><h3>Start with the flow</h3>
-                  <p>Choose a starter with the account and data model you need. Inspect roles, record actions and failure states. If you need Supabase accounts, its official Next.js quickstart is another foundation to review.</p>
-                  <small>Inspect: <a href="https://supabase.com/docs/guides/getting-started/quickstarts/nextjs">Supabase Next.js quickstart ↗</a></small>
-                </article>
-                <article className="website-choice website-choice--peach">
-                  <span>Existing React app</span><h3>Extend its UI system</h3>
-                  <p>Preserve routing and shared tokens. Give Claude a small selection of components and examples from the app. A design skill can guide the procedure without introducing another application scaffold.</p>
-                  <small>Explore: <a href="/components">Rendyn React components ↗</a></small>
-                </article>
-              </div>
-              <p>A free Claude Code website template may still depend on paid services. Inspect the repository licence, dependency versions and content rights separately. If no visual template fits, begin with a framework scaffold and choose components deliberately rather than adapting a large starter around one attractive screenshot.</p>
+              <p className="article-overline">Choose the repository first</p>
+              <h2 id="website-heading">Separate the app starter from Claude’s instructions</h2>
+              <p>A repository supplies routes, packages and application code. A <code>CLAUDE.md</code> file explains how to work in that repository. A skill supplies a repeatable task with its supporting resources. Keep these layers separate: changing the instructions does not install a website, and installing a starter does not establish your project conventions.</p>
+              <p>For source-repository choices, use the <a href="/blog/best-cursor-templates">website starter comparison</a>; those repositories can also be opened in Claude Code. For hosted remixes versus code-owned starters, use the <a href="/guides/vibe-coding-templates">template format guide</a>. This article focuses on the project context and UI recipes to add after choosing that foundation.</p>
             </section>
 
             <section className="article-section" id="website-builds" aria-labelledby="website-builds-heading">
@@ -338,16 +268,16 @@ export default function BestClaudeCodeTemplatesPage() {
                   <div className="pick-card-content">
                     <div className="pick-card-topline"><span>SaaS marketing website</span><span>Explain the product</span></div>
                     <h3>A landing page with product evidence</h3>
-                    <p>Keep the starter&apos;s header, footer and responsive rhythm. Put the primary action beside a clear promise, then use a <a href="/components/bento-grid">Bento Grid</a> to explain three specific capabilities. A <a href="/components/hero-video-dialog">Hero Video Dialog</a> can open a real product walkthrough; use <a href="/components/marquee">Marquee</a> only for a justified logo or content strip.</p>
+                    <p>Keep the starter&apos;s header, footer and responsive rhythm. Put the primary action beside a clear promise, then use a <a href="/components?component=bento-grid">Bento Grid</a> to explain three specific capabilities. A <a href="/components?component=hero-video-dialog">Hero Video Dialog</a> can open a real product walkthrough; use <a href="/components?component=marquee">Marquee</a> only for a justified logo or content strip.</p>
                     <figure className={styles.preview}>
                       <Image src={bentoGridPreview} alt="Bento Grid catalogue demo with file, notification, integration and calendar feature cards" width={640} height={400} unoptimized />
-                      <figcaption>Existing <a href="/components/bento-grid">Bento Grid</a> component from Magic UI. This is catalogue demo content, not a complete website; replace sample claims and logos before publishing.</figcaption>
+                      <figcaption>Existing <a href="/components?component=bento-grid">Bento Grid</a> component from Magic UI. This is catalogue demo content, not a complete website; replace sample claims and logos before publishing.</figcaption>
                     </figure>
                     <dl>
                       <div><dt>Give Claude</dt><dd>Approved product facts, real assets, the CTA destination and a visual reference you have permission to use.</dd></div>
                       <div><dt>Verify</dt><dd>Readable mobile ordering, visible feature links, keyboard focus and reduced-motion behavior. Remove any fabricated testimonials or conversion claims.</dd></div>
                     </dl>
-                    <a className="source-link" href="/components/bento-grid">Preview the feature-grid component <span aria-hidden="true">↗</span></a>
+                    <a className="source-link" href="/components?component=bento-grid">Preview the feature-grid component <span aria-hidden="true">↗</span></a>
                   </div>
                 </article>
                 <article className="pick-card">
@@ -355,17 +285,17 @@ export default function BestClaudeCodeTemplatesPage() {
                   <div className="pick-card-content">
                     <div className="pick-card-topline"><span>Product dashboard</span><span>Finish one user flow</span></div>
                     <h3>A dashboard for tracking and acting on work</h3>
-                    <p>Keep the starter&apos;s navigation and account boundary. Use the <a href="/components/table">Virtualized Data Table</a> for records and a <a href="/components/command-palette">Command Palette</a> for navigation or actions. Pick <a href="/components/kanban">Kanban</a> when statuses are central, or <a href="/components/dropzone">Dropzone</a> when users must select files.</p>
+                    <p>Keep the starter&apos;s navigation and account boundary. Use the <a href="/components?component=table">Virtualized Data Table</a> for records and a <a href="/components?component=command-palette">Command Palette</a> for navigation or actions. Pick <a href="/components?component=kanban">Kanban</a> when statuses are central, or <a href="/components?component=dropzone">Dropzone</a> when users must select files.</p>
                     <dl>
                       <div><dt>Give Claude</dt><dd>Your record schema, allowed actions and examples of loading, empty and failed-save states.</dd></div>
                       <div><dt>Implement</dt><dd>Server authorization, persistence and file validation. The components supply interface behavior; your backend remains responsible for the actions.</dd></div>
                     </dl>
-                    <a className="source-link" href="/components/command-palette">Preview keyboard navigation <span aria-hidden="true">↗</span></a>
+                    <a className="source-link" href="/components?component=command-palette">Preview keyboard navigation <span aria-hidden="true">↗</span></a>
                   </div>
                 </article>
               </div>
               <p><a href="https://code.claude.com/docs/en/best-practices">Anthropic&apos;s best-practice guidance</a> recommends giving Claude screenshots or mockups and a way to verify the result. Attach a reference with the product constraints, build one complete flow, then inspect the actual browser result before repeating the pattern across more pages.</p>
-              <p>For an AI product interface, <a href="/components/prompt-input">Prompt Input</a> and <a href="/components/streaming-response">Streaming Response</a> are useful adjacent components. They do not provide a model API, streaming transport or an agent backend.</p>
+              <p>For an AI product interface, <a href="/components?component=prompt-input">Prompt Input</a> and <a href="/components?component=streaming-response">Streaming Response</a> are useful adjacent components. They do not provide a model API, streaming transport or an agent backend.</p>
             </section>
 
             <section className="article-section" id="website-brief" aria-labelledby="website-brief-heading">
@@ -437,7 +367,7 @@ export default function BestClaudeCodeTemplatesPage() {
 
             <section className="article-section" id="reviews" aria-labelledby="reviews-heading">
               <p className="article-overline">The reviews</p>
-              <h2 id="reviews-heading">The best resources, in detail</h2>
+              <h2 id="reviews-heading">Project instruction and workflow resources</h2>
               <div className="pick-list">
                 {picks.map((pick) => (
                   <article className="pick-card" id={`pick-${pick.number}`} key={pick.number}>
@@ -557,7 +487,7 @@ export default function BestClaudeCodeTemplatesPage() {
             <footer className="article-sources">
               <p className="article-overline">Research note</p>
               <h2>Primary sources first</h2>
-              <p>Public Anthropic documentation, the linked resource pages and starter descriptions were reviewed on September 29, 2026. The component recipes are editorial suggestions, not performance benchmarks or completed customer builds. Paid template source was not tested. Community catalogues change quickly; inspect their current source before installing.</p>
+              <p>The public resource descriptions were reviewed on September 29, 2026. Anthropic’s project-memory and skills documentation was checked again on November 5, 2026, when the article was refocused on project setup. The third-party resources have not all been retested. The component recipes are editorial suggestions, not performance benchmarks or completed customer builds. Paid template source was not tested. Community catalogues change quickly; inspect their current source before installing.</p>
               <div>
                 <a href="https://code.claude.com/docs/en/claude-directory">Claude directory reference ↗</a>
                 <a href="https://code.claude.com/docs/en/skills">Skills documentation ↗</a>

@@ -9,7 +9,7 @@
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
-    "types": ["node", "@cloudflare/workers-types"],
+    "types": ["node", "vite/client"],
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
@@ -20,7 +20,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/components/*": ["../preview/vendor-root/components/*"],
+      "@/lib/presence-gate": ["../preview/vendor-root/lib/presence-gate"],
+      "@/lib/ease": ["../preview/vendor-root/lib/ease"],
+      "@/lib/utils": ["../preview/vendor-root/lib/utils"],
+      "@/*": ["./*", "../preview/vendor-root/*"]
     }
   },
   "include": [

@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
@@ -7,17 +8,12 @@ import { isPreviewReadyMessage, PREVIEW_READY_REQUEST } from '../../lib/preview-
 import styles from './component-preview.module.css';
 
 const homePreviewIds = new Set(['cylinder-carousel', 'shader-background', 'expandable-control', 'magicui-animated-beam', 'magicui-globe', 'morphing-modal', 'tabs']);
-let homeDocument: Promise<string> | undefined;
-
-function loadHomeDocument() {
-  homeDocument ??= fetch('/home-previews.txt', { cache: 'no-cache', credentials: 'same-origin', redirect: 'error' }).then(async (response) => {
-    if (!response.ok || response.headers.get('content-type')?.split(';')[0].trim() !== 'text/plain') {
-      throw new Error('Homepage preview document unavailable');
-    }
-    return response.text();
-  }).catch((error) => { homeDocument = undefined; throw error; });
-  return homeDocument;
-}
+// Vite embeds the reviewed shell in the bundle. A checkout without generated
+// styles uses the normal isolated preview route until the next dev/build run.
+const shell: unknown = import.meta.glob('../../home-previews/document.generated.html', {
+  query: '?raw', import: 'default', eager: true,
+})['../../home-previews/document.generated.html'];
+const previewDocument = typeof shell === 'string' ? shell : undefined;
 
 export interface ComponentPreviewProps {
   component: ComponentPreviewData;
@@ -41,20 +37,8 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
   const [scale, setScale] = useState(size === 'hero' ? 0.9 : 1);
   const source = `/component-preview/${encodeURIComponent(component.previewId)}?embed=1${example ? `&example=${encodeURIComponent(example)}` : ''}${dark ? '&theme=dark' : ''}`;
   const ready = active && readySource === source;
-  const useCompact = compact && homePreviewIds.has(component.previewId);
-  const [previewDocument, setPreviewDocument] = useState<string | null>(null);
-  const [documentFailed, setDocumentFailed] = useState(false);
+  const useCompact = Boolean(compact && previewDocument && homePreviewIds.has(component.previewId));
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (!active || !useCompact) return;
-    let cancelled = false;
-    void loadHomeDocument().then(
-      (html) => { if (!cancelled) setPreviewDocument(html); },
-      () => { if (!cancelled) setDocumentFailed(true); },
-    );
-    return () => { cancelled = true; };
-  }, [active, useCompact]);
 
   const requestReadiness = useCallback(() => {
     if (useCompact && previewDocument) {
@@ -74,7 +58,7 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
       return;
     }
     frame.current?.contentWindow?.postMessage({ type: PREVIEW_READY_REQUEST }, window.location.origin);
-  }, [useCompact, previewDocument, dark]);
+  }, [useCompact, dark]);
 
   useEffect(() => {
     if (!portalRoot) return;
@@ -106,13 +90,17 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
     if (!element || size === 'full') return;
     // Give every demo a usable layout width, including in a narrow mobile card.
     const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width > 0) {
-        setScale(Math.min(size === 'hero' ? 0.9 : 1, entry.contentRect.width / 560));
+      const { width, height } = entry.contentRect;
+      if (width > 0 && height > 0) {
+        const carousel = component.previewId === 'cylinder-carousel';
+        const minWidth = useCompact ? (carousel ? 420 : 320) : 560;
+        const heightScale = useCompact ? height / (carousel ? 282 : 212) : 1;
+        setScale(Math.min(heightScale, size === 'hero' ? 0.9 : 1, width / minWidth));
       }
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [size]);
+  }, [size, useCompact, component.previewId]);
 
   useEffect(() => {
     const element = container.current;
@@ -142,7 +130,7 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
       window.removeEventListener('focus', update);
       document.removeEventListener('focusin', update);
     };
-  }, [size, useCompact]);
+  }, [size, useCompact, component.previewId]);
 
   return (
     <div
@@ -155,20 +143,20 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
       style={size !== 'full' ? { '--preview-scale': scale } as CSSProperties : undefined}
     >
       {active && !ready && (
-        <span className={styles.loading} role="status" aria-label={`Loading ${component.name}`}>
+        <span className={styles.loading} role="status" aria-label={`Loading ${component.displayName ?? component.name}`}>
           <span aria-hidden="true" />
         </span>
       )}
-      {active && (!useCompact || previewDocument || documentFailed) && (
+      {active && (
         <iframe
           key={source}
           ref={frame}
           onLoad={requestReadiness}
-          src={useCompact && previewDocument ? undefined : source}
-          srcDoc={useCompact && previewDocument ? previewDocument : undefined}
+          src={useCompact ? undefined : source}
+          srcDoc={useCompact ? previewDocument : undefined}
           data-home-preview={component.previewId}
           data-preview-dark={dark}
-          title={`${component.name} interactive preview`}
+          title={`${component.displayName ?? component.name} interactive preview`}
           sandbox="allow-scripts allow-same-origin"
           tabIndex={ready ? 0 : -1}
           aria-hidden={!ready}

@@ -280,7 +280,7 @@ Report the route, files changed, design decisions and browser evidence.`}</code>
                   <i>beUI · MIT</i>
                 </div>
                 <div className="article-product-files"><span>approval-card/index.tsx</span><span>approval-card/types.ts</span><span>lib/utils.ts</span></div>
-                <div className="article-product-demo-bottom"><p>Retrieve beui:approval-card to inspect the source, shared files, dependencies and licence notice.</p><a href="/components/approval-card">Try the preview <span aria-hidden="true">↗</span></a></div>
+                <div className="article-product-demo-bottom"><p>Retrieve beui:approval-card to inspect the source, shared files, dependencies and licence notice.</p><a href="/components?component=approval-card">Try the preview <span aria-hidden="true">↗</span></a></div>
               </div>
               <p>
                 Then ask Claude to map the component to your product: reuse your typography and color tokens, write the real action summary, connect the callbacks to your approval API and check pending, approved and rejected states. Keep the permission decision on the server. The UI makes the decision understandable; your backend validates and executes it.
@@ -294,7 +294,7 @@ Adapt it to our existing tokens and approval API; preserve server authorization.
 Verify the decision states, keyboard focus and mobile layout in the browser.`}</code></pre>
               </div>
               <p>
-                Rendyn MCP is free and requires a free account and OAuth. Website previews and source are free without login. Follow the <a href="/login?next=%2Fapp%2Fmcp">MCP connection setup</a> to connect Claude Code to your Rendyn account.
+                Rendyn MCP is free and requires a free account and OAuth. Website previews and source are free without login. Follow the <a href="/mcp/setup">MCP connection setup</a> to connect Claude Code to your Rendyn account.
               </p>
             </section>
 
@@ -373,7 +373,7 @@ Verify the decision states, keyboard focus and mobile layout in the browser.`}</
               <div className="guide-related-grid">
                 <Link href="/components"><span>Component strategy</span><h3>Choose UI components by product intent</h3><p>Move from a product outcome to a focused, defensible component choice.</p><i aria-hidden="true">↗</i></Link>
                 <Link href="/#intelligence"><span>Agent-ready UI</span><h3>What a complete component handoff includes</h3><p>See the previews, reasoning, states and source files that make a result usable.</p><i aria-hidden="true">↗</i></Link>
-                <a href="/login?next=%2Fapp%2Fmcp"><span>MCP workflow</span><h3>Connect Claude to component source</h3><p>Set up Rendyn, compare previews and retrieve the files your implementation needs.</p><i aria-hidden="true">↗</i></a>
+                <a href="/mcp/setup"><span>MCP workflow</span><h3>Connect Claude to component source</h3><p>Set up Rendyn, compare previews and retrieve the files your implementation needs.</p><i aria-hidden="true">↗</i></a>
               </div>
             </section>
 

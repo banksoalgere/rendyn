@@ -135,7 +135,7 @@ function SearchByIntentCard() {
 
 function RankedOptionsCard() {
   const reduceMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState(rankedOptions[0].id);
+  const [selectedId, setSelectedId] = useState<(typeof rankedOptions)[number]['id']>(rankedOptions[0].id);
   const [isInteracting, setIsInteracting] = useState(false);
 
   useEffect(() => {

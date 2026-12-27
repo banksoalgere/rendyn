@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native anchors match the existing Vinext product shell. */
+import { componentHref } from '../../lib/catalogue-search';
 import { catalogueEntries } from '../../lib/catalogue';
 import { getComponentPreview } from '../../lib/component-preview';
 import { siteOrigin } from '../../lib/seo';
@@ -34,7 +35,7 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
         numberOfItems: items.length,
         itemListElement: items.map((item, index) => {
           const entry = collectionEntry(item.slug);
-          return { '@type': 'ListItem', position: index + 1, name: entry.name, url: `${siteOrigin}/components/${entry.publicSlug}` };
+          return { '@type': 'ListItem', position: index + 1, name: entry.name, url: `${siteOrigin}${componentHref(entry.publicSlug)}` };
         }),
       },
       {
@@ -68,7 +69,7 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
             <p className={styles.heroNote}>React · TypeScript · Live previews · Component source</p>
           </div>
           <figure className={styles.heroPreview}>
-            <div className={styles.previewBar}><span>Live from the catalogue</span><a href={`/components/${preview.publicSlug}`}>{preview.name} <span aria-hidden="true">↗</span></a></div>
+            <div className={styles.previewBar}><span>Live from the catalogue</span><a href={componentHref(preview.publicSlug)}>{preview.name} <span aria-hidden="true">↗</span></a></div>
             <div className={styles.previewStage}><ComponentPreview component={getComponentPreview(preview)} size="hero" priority /></div>
             <figcaption>{collection.previewCaption}</figcaption>
           </figure>
@@ -93,9 +94,9 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
                   return (
                     <article className={styles.card} key={item.slug}>
                       <p className={styles.cardPurpose}>{item.purpose}</p>
-                      <h3><a href={`/components/${component.publicSlug}`}>{component.name} <span aria-hidden="true">↗</span></a></h3>
+                      <h3><a href={componentHref(component.publicSlug)}>{component.name} <span aria-hidden="true">↗</span></a></h3>
                       <p>{item.detail}</p>
-                      <a className={styles.cardLink} href={`/components/${component.publicSlug}`}>Preview, API &amp; source <span className={styles.srOnly}>for {component.name}</span><span aria-hidden="true">→</span></a>
+                      <a className={styles.cardLink} href={componentHref(component.publicSlug)}>Preview, API &amp; source <span className={styles.srOnly}>for {component.name}</span><span aria-hidden="true">→</span></a>
                     </article>
                   );
                 })}
@@ -113,7 +114,7 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
                 <ol>
                   {recipe.steps.map((step) => {
                     const component = collectionEntry(step.slug);
-                    return <li key={step.slug}><a href={`/components/${component.publicSlug}`}>{component.name}</a><p>{step.text}</p></li>;
+                    return <li key={step.slug}><a href={componentHref(component.publicSlug)}>{component.name}</a><p>{step.text}</p></li>;
                   })}
                 </ol>
                 <p className={styles.boundary}>{recipe.boundary}</p>
@@ -130,7 +131,7 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
         <section className={styles.implementation} aria-labelledby="implementation-title">
           <div className={styles.sectionIntro}><p className={styles.kicker}>Make it fit your application</p><h2 id="implementation-title">Before you ship</h2></div>
           <div className={styles.notes}>{collection.implementation.map((note) => <article key={note.title}><h3>{note.title}</h3><p>{note.text}</p></article>)}</div>
-          {collection.path === '/collections/ai-agent-ui' && <p className={styles.inlineLink}>See the full interface composition in <a href={`/components/${collectionEntry('chat-app').publicSlug}`}>Chat App</a>.</p>}
+          {collection.path === '/collections/ai-agent-ui' && <p className={styles.inlineLink}>See the full interface composition in <a href={componentHref(collectionEntry('chat-app').publicSlug)}>Chat App</a>.</p>}
         </section>
 
         <section className={styles.questions} id="questions" aria-labelledby="questions-title">
@@ -143,7 +144,7 @@ export function CollectionPage({ collection }: { collection: CollectionContent }
           <ul>{collection.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label} <span aria-hidden="true">↗</span></a><span>{source.description}</span></li>)}</ul>
         </aside>
 
-        <p className={styles.inlineLink}>Prefer choosing components with your coding agent? <a href="/login?next=%2Fapp%2Fmcp">Connect to MCP</a> to search and retrieve implementation context.</p>
+        <p className={styles.inlineLink}>Prefer choosing components with your coding agent? <a href="/mcp/setup">Connect to MCP</a> to search and retrieve implementation context.</p>
         <section className={styles.explore} aria-label="Keep exploring">
           <div><p className={styles.kicker}>Keep exploring</p><h2>{collection.related.label}</h2><p>{collection.related.description}</p><a href={collection.related.href}>Explore the collection <span aria-hidden="true">↗</span></a></div>
           <div><p className={styles.kicker}>Choose your next component</p><h2>Try it in the catalogue</h2><p>Inspect the live preview, usage, dependencies and upstream attribution before adapting it to your app.</p><a href={collection.catalogueHref}>{collection.catalogueLabel} <span aria-hidden="true">↗</span></a><a className={styles.pricingLink} href="/pricing">See source access and pricing</a></div>

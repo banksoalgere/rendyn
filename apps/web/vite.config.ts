@@ -1,10 +1,10 @@
 import { sites } from '@openai/sites-vite-plugin';
-import tailwindcss from '@tailwindcss/postcss';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vinext from 'vinext';
-import { defineConfig } from 'vite';
+import { defineConfig, type UserConfig } from 'vite';
 import hostingConfig from './.openai/hosting.json';
+import { adaptComponentSource } from './lib/component-source-compatibility';
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   '00000000-0000-4000-8000-000000000000';
@@ -20,10 +20,14 @@ function previewAlias() {
     enforce: 'pre' as const,
     transform(code: string, id: string) {
       const modulePath = id.split('?')[0];
-      if (!modulePath.startsWith(previewDirectory) || !code.includes('@/')) return null;
+      if (!modulePath.startsWith(previewDirectory)) return null;
+      const adjusted = modulePath.endsWith('/components/kibo-ui/editor/index.tsx')
+        ? adaptComponentSource('kibo-editor', 'components/kibo-ui/editor/index.tsx', code)
+        : code;
+      if (adjusted === code && !code.includes('@/')) return null;
 
       return {
-        code: code.replace(/(["'])@\//g, '$1@preview/'),
+        code: adjusted.replace(/(["'])@\//g, '$1@preview/'),
         map: null,
       };
     },
@@ -70,7 +74,7 @@ const localBindingConfig = {
     : [],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async (): Promise<UserConfig> => {
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= 'false';
@@ -81,14 +85,14 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
-    css: { postcss: { plugins: [tailwindcss()] } },
     resolve: {
       alias: { '@preview': previewVendorRoot },
       dedupe: ['react', 'react-dom'],
     },
-    server: isCodexSeatbeltSandbox
-      ? { watch: { useFsEvents: false, usePolling: true } }
-      : undefined,
+    server: {
+      host: '127.0.0.1',
+      watch: isCodexSeatbeltSandbox ? { useFsEvents: false, usePolling: true } : undefined,
+    },
     plugins: [
       previewAlias(),
       {

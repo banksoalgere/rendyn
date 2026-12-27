@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  text-align: center;
+  margin: auto;
+  padding-block: clamp(88px, 8vw, 126px) clamp(85px, 7.5vw, 120px);
+  border-bottom: 1px solid var(--edge);
+  isolation: isolate;
+}
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 94%;
+  width: 345px;
+  max-width: 23vw;
+  background: url('./wildflowers.webp') no-repeat left bottom / 200% auto var(--base);
+  background-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero::before { left: 0; }
+.hero::after { right: 0; background-position: right bottom; }
+.hero h1 {
+  font: 400 clamp(60px, 6.45vw, 99px)/1 'Times New Roman', serif;
+  letter-spacing: -.055em;
+}
+.hero em { color: var(--accent); font-weight: inherit; }
+.hero p {
+  max-width: 494px;
+  width: 60vw;
+  margin: 23px auto 30px;
+  color: var(--soft);
+  line-height: 1.55;
+  font-size: 18px;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(540px, 56vw);
+  margin-inline: auto;
+  padding: 8px 9px 8px 22px;
+  border: 1px solid #d5d5d7;
+  background: white;
+  color: #717686;
+  border-radius: 46px;
+  box-shadow: 0 4px 6px #2f374807, 0 8px 28px #202d500a;
+}
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #1934c214; }
+.search input { min-width: 0; flex: 1; outline: none; height: 44px; color: var(--text); }
+.search input:focus-visible { outline: none; }
+.search input::placeholder { color: #727582; }
+.search button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+}
+.search button:hover { background: #0b298e; }
+.gallery { width: var(--width); margin: 0 auto; padding: 32px 0 64px; }
+.toolbar, .toolbar > div, .toolbar a { display: flex; align-items: center; }
+.toolbar { justify-content: space-between; margin-bottom: 24px; font-size: 14px; font-weight: 550; }
+.toolbar > div { gap: 6px; }
+.toolbar button { padding: 10px 18px; border-radius: 30px; color: var(--soft); }
+.toolbar button:hover { background: #f1f0e9; }
+.toolbar button[aria-pressed="true"] { background: #e9ecfc; color: var(--accent); }
+.toolbar a { gap: 6px; color: var(--accent); }
+.toolbar a:hover { text-decoration: underline; }
+.gallery[data-filter="motion"] [data-category]:not([data-category="motion"]),
+.gallery[data-filter="agents"] [data-category]:not([data-category="agents"]),
+.gallery[data-filter="blocks"] [data-category]:not([data-category="blocks"]) { display: none; }
+@media (max-width: 950px) {
+  .hero h1 { font-size: 6.8vw; }
+  .hero p { font-size: 16px; }
+  .toolbar button { padding-inline: 12px; }
+}
+@media (max-width: 720px) {
+  .hero { padding-block: 50px 70px; }
+  .hero h1 { font-size: clamp(36px, 10.5vw, 60px); line-height: 1.02; }
+  .hero em { display: block; font-size: 1.26em; }
+  .hero p { width: 76vw; margin: 16px auto 22px; font-size: 15px; max-width: 380px; }
+  .hero::before, .hero::after { height: 85%; width: 24vw; max-width: 125px; }
+  .search { width: min(83vw, 400px); padding: 5px 6px 5px 16px; gap: 9px; }
+  .search input { height: 40px; }
+  .search button { width: 40px; height: 40px; }
+  .gallery { display: flex; flex-direction: column; padding-block: 23px 30px; }
+  .toolbar { display: contents; }
+  .toolbar > div { margin: 0 auto 20px; gap: 0; font-size: clamp(11px, 3.3vw, 14px); }
+  .toolbar button { padding: 12px min(2.1vw, 12px); white-space: nowrap; }
+  .toolbar a { order: 1; margin: 24px auto 0; padding-block: 10px; }
+}

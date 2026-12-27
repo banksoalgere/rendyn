@@ -10,15 +10,12 @@ const USER_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f
 
 function stripeStatus(status: Stripe.Subscription.Status): SubscriptionStatus {
   if (status === 'incomplete_expired') return 'canceled';
-  if (status === 'paused') return 'unpaid';
-  if (
-    status === 'trialing'
-    || status === 'active'
-    || status === 'past_due'
-    || status === 'canceled'
-    || status === 'incomplete'
-    || status === 'unpaid'
-  ) return status;
+  if (status === 'trialing') return 'trialing';
+  if (status === 'active') return 'active';
+  if (status === 'past_due') return 'past_due';
+  if (status === 'canceled') return 'canceled';
+  if (status === 'incomplete') return 'incomplete';
+  // Paused, unpaid and unrecognized Stripe states never grant access.
   return 'unpaid';
 }
 

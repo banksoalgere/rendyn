@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     siteName: 'Rendyn',
     publishedTime: '2026-08-29T00:00:00.000Z',
-    modifiedTime: '2026-09-29T00:00:00.000Z',
+    modifiedTime: '2026-11-05T00:00:00.000Z',
     authors: ['Rendyn'],
     images: [],
   },
@@ -60,7 +60,7 @@ const articleSchema = {
   headline: pageTitle,
   description: pageDescription,
   datePublished: '2026-08-29',
-  dateModified: '2026-09-29',
+  dateModified: '2026-11-05',
   inLanguage: 'en',
   keywords: ['Cursor website templates', 'Cursor landing page templates', 'Cursor dashboard templates'],
   author: {
@@ -365,6 +365,7 @@ export default function BestCursorTemplatesPage() {
 
             <div className="cursor-templates-body guide-reading-body">
               <section id="quick-answer">
+                <p>This comparison is about source repositories and UI blocks you can open in Cursor. For project instructions and the visual review loop, use the <a href="/guides/cursor-design">Cursor design workflow</a>. For Claude-specific instruction files and skills, use the <a href="/blog/best-claude-code-templates">Claude Code project setup guide</a>.</p>
                 <p className="cursor-templates-lede">
                   <strong>Our quick answer:</strong> for a Cursor landing page template, start with a small marketing repository from Vercel Templates, a Tailwind Plus visual template, or an Astro theme for a content-led site. For a SaaS dashboard, inspect the Next.js SaaS Starter or Supabase&apos;s Next.js quickstart. For UI work inside an existing React app, add individual blocks and components that fit its design system.
                 </p>
@@ -524,22 +525,22 @@ export default function BestCursorTemplatesPage() {
                 <div className={styles.recipes}>
                   <article>
                     <h3>1. A SaaS landing page that demonstrates the product</h3>
-                    <p>Begin with a marketing starter and plain, readable hero copy. Use a <a href="/components/bento-grid">Bento Grid</a> for three concrete product capabilities. Add a <a href="/components/hero-video-dialog">Hero Video Dialog</a> only when you have a real demo to show. An <a href="/components/orbiting-circles">Orbiting Circles</a> visual can illustrate supported integrations; use genuine names and retain a readable static presentation when motion is reduced.</p>
-                    <p>Replace stock testimonials and fabricated metrics with product evidence. Check that feature links work with touch and keyboard input, not just hover. A <a href="/components/marquee">Marquee</a> is an optional treatment for a logo strip, not a requirement for explaining your offer.</p>
+                    <p>Begin with a marketing starter and plain, readable hero copy. Use a <a href="/components?component=bento-grid">Bento Grid</a> for three concrete product capabilities. Add a <a href="/components?component=hero-video-dialog">Hero Video Dialog</a> only when you have a real demo to show. An <a href="/components?component=orbiting-circles">Orbiting Circles</a> visual can illustrate supported integrations; use genuine names and retain a readable static presentation when motion is reduced.</p>
+                    <p>Replace stock testimonials and fabricated metrics with product evidence. Check that feature links work with touch and keyboard input, not just hover. A <a href="/components?component=marquee">Marquee</a> is an optional treatment for a logo strip, not a requirement for explaining your offer.</p>
                     <figure className={styles.preview}>
                       <Image src={bentoGridPreview} alt="Bento Grid catalogue demo showing feature cards for files, notifications, integrations and a calendar" width={640} height={400} unoptimized />
-                      <figcaption>Example component: <a href="/components/bento-grid">Bento Grid</a>, imported from Magic UI. The catalogue demo contains sample copy and logos; replace them with your own verified product content.</figcaption>
+                      <figcaption>Example component: <a href="/components?component=bento-grid">Bento Grid</a>, imported from Magic UI. The catalogue demo contains sample copy and logos; replace them with your own verified product content.</figcaption>
                     </figure>
                     <div className="cursor-templates-prompt-card"><span>A landing-page brief for Cursor</span><p>Keep this starter&apos;s routing and design tokens. Build a hero with one primary action, three Bento Grid feature cards and a real product-demo link. Use only supplied claims and assets. Keep feature links visible on mobile and keyboard focus. Check the page at 390px and desktop width, including reduced motion.</p></div>
                   </article>
                   <article>
                     <h3>2. A dashboard for managing customer work</h3>
-                    <p>Keep the starter&apos;s account and authorization flow. A <a href="/components/table">Virtualized Data Table</a> can organize records; a <a href="/components/command-palette">Command Palette</a> can expose actions and navigation. Use <a href="/components/kanban">Kanban</a> when work really moves through statuses, or a <a href="/components/dropzone">Dropzone</a> when the flow requires file selection.</p>
+                    <p>Keep the starter&apos;s account and authorization flow. A <a href="/components?component=table">Virtualized Data Table</a> can organize records; a <a href="/components?component=command-palette">Command Palette</a> can expose actions and navigation. Use <a href="/components?component=kanban">Kanban</a> when work really moves through statuses, or a <a href="/components?component=dropzone">Dropzone</a> when the flow requires file selection.</p>
                     <p>These are interface pieces. Your server must authorize record changes, persist board moves and validate uploaded files. Decide what the UI shows while data is loading, when no records match, and when a save fails before connecting the happy path.</p>
                     <div className="cursor-templates-prompt-card"><span>A dashboard brief for Cursor</span><p>Adapt the existing dashboard shell. Add the selected table and Command Palette using our current tokens and data boundaries. Start with clearly labelled fixtures, loading, empty and failure states. Map actions to existing authorized routes. Report which interactions are still simulated before adding persistence.</p></div>
                   </article>
                 </div>
-                <p>For the broader visual workflow, continue with <a href="/guides/how-to-build-a-good-looking-website-with-cursor">building a good-looking website with Cursor</a>. If the brief is about agent access to the catalogue, use the <a href="/login?next=%2Fapp%2Fmcp">Rendyn MCP workflow</a>.</p>
+                <p>For the broader visual workflow, continue with <a href="/guides/how-to-build-a-good-looking-website-with-cursor">building a good-looking website with Cursor</a>. If the brief is about agent access to the catalogue, use the <a href="/mcp/setup">Rendyn MCP workflow</a>.</p>
               </section>
 
               <section id="adapt-template">

@@ -1,0 +1,145 @@
+.page {
+  --base: #f8f8f5;
+  --text: #22231f;
+  --soft: #5f605a;
+  --accent: #ff531a;
+  --edge: #d9dad4;
+  --mono: var(--font-geist-mono), monospace;
+  --width: min(1200px, 86vw);
+  color: var(--text);
+  background: var(--base);
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+}
+.page[data-concept="signal"] {
+  --base: #06080e;
+  --text: #fafcff;
+  --soft: #b1b7c6;
+  --accent: #97cdff;
+  --edge: #ffffff29;
+  color-scheme: dark;
+}
+.page[data-concept="garden"] {
+  --base: #fdfcf7;
+  --text: #182036;
+  --soft: #555b6a;
+  --accent: #1639c4;
+  --edge: #dadbd9;
+}
+.page[data-concept="vista"] {
+  --base: #0a2337;
+  --text: #fffaf0;
+  --soft: #c4d4dd;
+  --accent: #ffd5ac;
+  --edge: #fffcf34a;
+  position: relative;
+}
+.page[data-concept="vista"] .header {
+  position: absolute;
+  inset: 0 0 auto;
+  text-shadow: 0 1px 6px #06182565;
+}
+.page[data-concept="vista"] :global(.brand-mark) { color: inherit; }
+.page[data-concept="vista"] .footer { border-top: none; }
+.page[data-concept="stickers"] {
+  --base: #ffdaeb;
+  --text: #24141f;
+  --soft: #533848;
+  --accent: #752881;
+  --edge: #29142739;
+}
+.page[data-concept="stickers"] .login { background: var(--text); color: white; }
+.page[data-concept="stickers"] .login:hover { background: var(--accent); }
+.page[data-concept="stickers"] :global(.brand-mark) { color: var(--text); }
+.page[data-concept="blueprint"] {
+  --base: #f6f8ff;
+  --text: #0f2451;
+  --soft: #485875;
+  --accent: #1b4ae9;
+  --edge: #17357436;
+}
+.page[data-concept="blueprint"] .login { border-radius: 5px; }
+.page[data-concept="blueprint"] .header { border-bottom: 1px solid var(--edge); }
+.page button, .page summary { cursor: pointer; }
+.page :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.header, .nav, .login, .footer, .footer nav {
+  display: flex;
+  align-items: center;
+}
+.header, .footer {
+  width: var(--width);
+  margin: auto;
+  min-height: 86px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.header { position: relative; z-index: 2; gap: 46px; }
+.header :global(.brand) { font-weight: 740; font-size: 24px; gap: 7px; letter-spacing: -.06em; }
+.header :global(.brand-mark) { width: 31px; height: 31px; color: var(--accent); }
+.nav { gap: 32px; }
+.nav a:hover, .mobile a:hover, .footer a:hover { color: var(--accent); }
+.login {
+  margin-left: auto;
+  gap: 10px;
+  border-radius: 40px;
+  border: 1px solid var(--edge);
+  padding: 9px 17px;
+}
+.login:hover, .mobile summary:hover { background: var(--edge); }
+.page[data-concept="signal"] .header { border-bottom: 1px solid var(--edge); }
+.page[data-concept="signal"] :global(.brand-mark) { color: inherit; }
+.page[data-concept="signal"] .nav { color: var(--soft); }
+.page[data-concept="garden"] .header { border-bottom: 1px solid var(--edge); }
+.page[data-concept="garden"] .login { color: white; background: var(--accent); border-color: transparent; }
+.page[data-concept="garden"] .login:hover { background: #0b298e; }
+.page[data-concept="garden"] .nav { margin-left: auto; }
+.page[data-concept="garden"] .login { margin-left: -14px; }
+.mobile { display: none; }
+.footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 24px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.footer nav { flex-wrap: wrap; gap: 4px 20px; }
+.footer a { padding-block: 8px; }
+.footer [aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 940px) {
+  .page { --width: 90vw; }
+  .header { gap: 32px; }
+  .nav { gap: 22px; }
+}
+@media (max-width: 720px) {
+  .footer nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 2px 10px; }
+  .footer nav a { text-align: center; }
+  .header { min-height: 70px; gap: 10px; }
+  .header :global(.brand) { font-size: 20px; gap: 4px; }
+  .header :global(.brand-mark) { width: 26px; height: 26px; }
+  .nav { display: none; }
+  .login, .page[data-concept="garden"] .login { padding: 9px 13px; font-size: 13px; margin-left: auto; gap: 5px; }
+  .mobile { display: block; }
+  .mobile summary { list-style: none; display: grid; place-items: center; width: 38px; height: 40px; border-radius: 12px; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile nav {
+    position: absolute;
+    right: 0;
+    top: 90%;
+    width: 210px;
+    display: grid;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    background: var(--base);
+    border-radius: 17px;
+    box-shadow: 0 8px 32px #0002;
+  }
+  .mobile a { padding: 14px; }
+}
+@media (max-width: 365px) {
+  .login svg { display: none; }
+  .login, .page[data-concept="garden"] .login { padding: 8px; }
+}

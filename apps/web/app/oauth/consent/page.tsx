@@ -149,6 +149,7 @@ export default async function ConsentPage({ searchParams }: ConsentPageProps) {
         <p className={styles.securityNote}>
           Only approve requests you started. Rendyn sends the resulting access token to the registered client, never your Google password.
         </p>
+        <p className={styles.securityNote}><a className="underline" href="/privacy">Privacy notice</a></p>
       </section>
     </main>
   );

@@ -22,12 +22,13 @@ const faqs = [
 
 export default function PricingPage() {
   return <div className={styles.pricingPage}>
-    <div className={styles.headerShell}><SiteHeader activeSection="pricing" /></div>
+    <div className={styles.headerShell}><SiteHeader /></div>
     <main className={styles.main}>
       <section className={styles.pricingHero} aria-labelledby="pricing-title">
         <p className={styles.eyebrow}>Free for every builder</p>
-        <h1 id="pricing-title">Everything is free.</h1>
+        <h1 id="pricing-title">Free components and MCP.</h1>
         <p className={styles.freeSubtitle}>Copy a component. Or give your agent taste with MCP.<br />Sign up only to connect your agent.</p>
+        <p>Previously subscribed? Your plan may still renew. <a href="/app/account"><u>Check or cancel your plan</u></a> before your next billing date.</p>
         <PricingPlans />
       </section>
       <section className={styles.faqSection} aria-labelledby="faq-title">

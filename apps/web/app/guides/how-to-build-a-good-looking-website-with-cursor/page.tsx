@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     url: '/guides/how-to-build-a-good-looking-website-with-cursor',
     type: 'article',
     publishedTime: '2026-08-29T00:00:00+01:00',
+    modifiedTime: '2026-11-05T00:00:00Z',
     authors: ['Rendyn Editorial'],
     images: [],
   },
@@ -151,6 +152,7 @@ export default function CursorWebsiteDesignGuide() {
           </aside>
 
           <div className="article-body guide-reading-body">
+            <p>This guide follows a website from its brief through layout, component choices and browser checks. If your pages already exist and you need to improve how Cursor follows your design system, start with the <a href="/guides/cursor-design">project rules and design feedback workflow</a>.</p>
             <p className="article-lede">
               If you are searching for <strong>cursor website design</strong>, this guide is about the
               Cursor coding editor—not a custom mouse pointer. The goal is not to ask AI for “premium”

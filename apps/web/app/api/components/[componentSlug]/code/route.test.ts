@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { createClient } = vi.hoisted(() => ({ createClient: vi.fn() }));
 vi.mock('../../../../../lib/supabase/server', () => ({ createClient }));
@@ -15,12 +16,18 @@ describe('public component source', () => {
   it('returns editable source, install instructions and licence without authentication or billing', async () => {
     const response = await request();
     expect(response.status).toBe(200);
-    const code = await response.json();
-    expect(code.allowed).toBe(true);
+    const code: unknown = await response.json();
+    expect(code).toMatchObject({
+      allowed: true,
+      files: expect.arrayContaining([expect.objectContaining({ path: 'components/motion/tooltip.tsx' })]),
+      install: { instructions: expect.anything() },
+      license: expect.stringContaining('Permission is hereby granted'),
+    });
     expect(code).not.toHaveProperty('signedIn');
-    expect(code.files.some((file: { path: string }) => file.path === 'components/motion/tooltip.tsx')).toBe(true);
-    expect(code.install.instructions.length).toBeGreaterThan(0);
-    expect(code.license).toContain('Permission is hereby granted');
+    assert.ok(code && typeof code === 'object' && 'install' in code);
+    const { install } = code;
+    assert.ok(install && typeof install === 'object' && 'instructions' in install);
+    assert.ok(Array.isArray(install.instructions) && install.instructions.length > 0);
     expect(createClient).not.toHaveBeenCalled();
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
   });

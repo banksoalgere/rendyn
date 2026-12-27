@@ -1,5 +1,6 @@
 import type { PostHog } from 'posthog-js';
 import { cleanAnalyticsUrl, cleanEventProperties, cleanSearchQuery, isAnalyticsPage } from './analytics-privacy';
+import { trackGoogleAdsComponentCopy } from './google-ads';
 
 export type AnalyticsConsent = 'accepted' | 'declined';
 export const CONSENT_KEY = 'rendyn-analytics-consent-v1';
@@ -110,6 +111,7 @@ export function trackSearch(query: string, category: string, resultCount: number
 }
 
 export function trackCopy(kind: 'code' | 'prompt', componentSlug?: string): void {
+  if (kind === 'code') trackGoogleAdsComponentCopy();
   if (!canCapture()) return;
   capture(kind === 'code' ? 'component_code_copied' : 'prompt_copied', {
     ...(componentSlug && /^[a-z0-9-]{1,120}$/.test(componentSlug) ? { component_slug: componentSlug } : {}),

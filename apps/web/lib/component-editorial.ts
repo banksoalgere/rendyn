@@ -1,11 +1,15 @@
+import { recoveryComponentEditorial } from './component-editorial-recovery';
+import catalogueEditorial from './component-editorial-catalogue.json';
+
 export interface ComponentEditorial {
+  updatedAt?: string;
   displayName?: string;
   title: string;
   description: string;
   intro: string;
   useCase: string;
   setup: string;
-  example: { title: string; code: string; explanation: string; css?: string };
+  example: { title: string; code: string; explanation: string; css?: string; attribution?: string };
   controls: { name: string; description: string }[];
   considerations: string[];
   source: { name: string; url: string };
@@ -17,6 +21,8 @@ export const componentEditorialUpdatedAt = '2026-09-29';
 // Key by the imported source slug, keeping duplicate public names and URLs distinct.
 // Examples use the APIs in catalog/components/*/source, rather than newer upstream APIs.
 export const componentEditorial: Record<string, ComponentEditorial> = {
+  ...catalogueEditorial,
+  ...recoveryComponentEditorial,
   'magicui-progressive-blur': {
     title: 'Progressive Blur React Component & Scroll Example | Rendyn',
     description: 'Add progressive blur to a React scroll area. See a fixed-edge example, blur levels, browser fallback guidance and the Magic UI source preview.',

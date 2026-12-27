@@ -17,9 +17,9 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { usePopoverPortalPosition } from '@/components/motion/popover-position';
-import { EASE_OUT, SPRING_PANEL } from '@/lib/ease';
-import { cn } from '@/lib/utils';
+import { usePopoverPortalPosition } from '../../components/motion/popover-position';
+import { EASE_OUT, SPRING_PANEL } from '../../lib/ease';
+import { cn } from '../../lib/utils';
 
 type Side = 'top' | 'bottom';
 type Align = 'start' | 'end';

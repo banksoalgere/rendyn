@@ -11,6 +11,7 @@ type CatalogComponent = (typeof catalog.components)[number];
 
 export interface CatalogueEntry extends CatalogComponent {
   category: CatalogueCategory;
+  displayName: string;
   categoryLabel: string;
   previewId: string;
   publicSlug: string;
@@ -33,6 +34,10 @@ function sanitisePublicText(value: string) {
     .replace(/\b(?:beUI|Magic UI|Kibo UI)\b/gi, 'the catalogue');
 }
 
+const sourceLabels: Record<string, string> = { beui: 'beUI', magicui: 'Magic UI', kibo: 'Kibo UI' };
+const nameCounts = new Map<string, number>();
+for (const { name } of catalog.components) nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
+
 const usedSlugs = new Set<string>();
 
 export const catalogueEntries: CatalogueEntry[] = catalog.components.map((component, index) => {
@@ -49,6 +54,9 @@ export const catalogueEntries: CatalogueEntry[] = catalog.components.map((compon
   const category = component.category as CatalogueCategory;
   return {
     ...component,
+    displayName: (nameCounts.get(component.name) ?? 0) > 1
+      ? `${component.name} · ${sourceLabels[component.sourceId] ?? component.sourceId}`
+      : component.name,
     category,
     categoryLabel: catalogueCategoryLabels[category],
     description: sanitisePublicText(component.description),

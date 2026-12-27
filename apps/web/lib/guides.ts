@@ -7,6 +7,7 @@ export type Guide = {
   accent: string;
   readTime: string;
   status: string;
+  updatedAt?: string;
 };
 
 export const guides: Guide[] = [
@@ -62,6 +63,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'how-to-build-a-good-looking-website-with-cursor',
+    updatedAt: '2026-11-05',
     href: '/guides/how-to-build-a-good-looking-website-with-cursor',
     category: 'Cursor website design',
     title: 'How to build a good-looking website with Cursor',
@@ -93,15 +95,17 @@ export const guides: Guide[] = [
   {
     slug: 'best-claude-code-templates',
     href: '/blog/best-claude-code-templates',
-    category: 'Claude Code website templates',
-    title: 'Claude Code website templates and UI starters',
-    description: 'Compare landing-page and dashboard starters, assemble real React components, and tailor a website brief plus CLAUDE.md.',
+    category: 'Claude Code project setup',
+    title: 'Claude Code templates: CLAUDE.md, skills and UI recipes',
+    description: 'Write focused project instructions, choose reusable skills, and give Claude concrete React UI recipes inside your existing repository.',
+    updatedAt: '2026-11-05',
     accent: 'delivery',
-    readTime: '16 min read',
+    readTime: '13 min read',
     status: 'Read the guide',
   },
   {
     slug: 'best-cursor-templates',
+    updatedAt: '2026-11-05',
     href: '/blog/best-cursor-templates',
     category: 'Cursor website templates',
     title: 'Cursor website templates: 7 useful starters',
@@ -122,6 +126,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'cursor-design',
+    updatedAt: '2026-11-05',
     href: '/guides/cursor-design',
     category: 'Cursor design',
     title: 'How to make Cursor better at design',

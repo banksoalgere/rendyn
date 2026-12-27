@@ -2,18 +2,19 @@
 
 /* eslint-disable @next/next/no-html-link-for-pages -- Vinext's next/link shim can hydrate from a second React context. */
 
+import { componentHref } from '../../lib/catalogue-search';
 import { useState } from 'react';
 import {
   MorphPopover,
   MorphPopoverContent,
   MorphPopoverTrigger,
-} from '@/components/motion/popover-morph';
+} from '../../components/motion/popover-morph';
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@/components/motion/tabs';
+} from '../../components/motion/tabs';
 
 export const componentGroups = [
   {
@@ -177,7 +178,7 @@ export function ProductMenu() {
               </div>
               <div className="product-menu__grid">
                 {group.components.map(([slug, name], index) => (
-                  <a href={`/components/${getPublicComponentSlug(name)}`} key={slug} onClick={() => setOpen(false)}>
+                  <a href={componentHref(getPublicComponentSlug(name))} key={slug} onClick={() => setOpen(false)}>
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     <strong>{name}</strong>
                     <b aria-hidden="true">↗</b>

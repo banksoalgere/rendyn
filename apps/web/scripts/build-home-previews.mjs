@@ -1,7 +1,7 @@
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/postcss';
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,13 +42,12 @@ const buildOptions = {
 // Use the bundled module graph to scan only classes used by homepage demos.
 // The second pass compiles those styles without the full catalogue utilities.
 const scan = await build(buildOptions);
-sources = [...new Set((Array.isArray(scan) ? scan : [scan]).flatMap(result => result.output).filter(output => output.type === 'chunk').flatMap(chunk => Object.keys(chunk.modules)).filter(id => id.startsWith(preview) && /\.[jt]sx?$/.test(id)))];
+sources = [...new Set((Array.isArray(scan) ? scan : [scan]).flatMap(result => result.output).filter(output => output.type === 'chunk').flatMap(chunk => Object.keys(chunk.modules)).filter(id => (id.startsWith(preview) || id.startsWith(resolve(web, 'home-previews'))) && /\.[jt]sx?$/.test(id)))];
 const result = await build(buildOptions);
 const outputs = (Array.isArray(result) ? result : [result]).flatMap(result => result.output);
 const css = outputs.filter(output => output.type === 'asset' && output.fileName.endsWith('.css'));
 if (css.length !== 1) throw new Error('Homepage previews must compile to one stylesheet');
 // Font faces are copied from the already loaded parent document at runtime.
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${String(css[0].source).replace(/<\/style/gi, '<\\/style')}</style></head><body data-theme="white"><main class="preview-shell preview-shell--embedded"><section class="preview-frame" id="preview" data-preview-root></section></main></body></html>`;
-await mkdir(resolve(web, 'public'), { recursive: true });
-await writeFile(resolve(web, 'public/home-previews.txt'), html);
+await writeFile(resolve(web, 'home-previews/document.generated.html'), html);
 console.log(`Homepage preview styles: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KiB, ${sources.length} source files`);

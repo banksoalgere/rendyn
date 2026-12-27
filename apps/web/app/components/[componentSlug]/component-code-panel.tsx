@@ -6,7 +6,7 @@ import { isCodeAccess, type CodeAccess } from '../../../lib/code-access';
 import styles from './component-page.module.css';
 import { trackCopy } from '../../../lib/analytics';
 
-type State = { status: 'loading' | 'error' } | { status: 'ready'; code: ComponentCode & CodeAccess };
+type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; code: ComponentCode & CodeAccess };
 
 export function ComponentCodePanel({ slug }: { slug: string }) {
   const [state, setState] = useState<State>({ status: 'loading' });

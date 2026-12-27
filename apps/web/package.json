@@ -6,11 +6,12 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "node scripts/build-home-previews.mjs && vinext dev",
+    "dev": "node scripts/build-home-previews.mjs && vinext dev --hostname 127.0.0.1",
     "build": "node scripts/build-home-previews.mjs && vinext build",
     "deploy:dry-run": "wrangler deploy --dry-run --keep-vars --config dist/server/wrangler.json",
     "deploy": "wrangler deploy --keep-vars --config dist/server/wrangler.json",
     "start": "vinext start",
+    "typecheck": "vinext typegen && tsc --noEmit --incremental false",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "react-dom": "19.2.8",
     "stripe": "22.4.0",
     "tailwind-merge": "^3.6.0",
+    "three": "0.179.1",
     "lucide-react": "1.35.0"
   },
   "devDependencies": {
@@ -42,7 +44,7 @@
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.10",
-    "vite": "8.3.0",
+    "vite": "8.3.7",
     "wrangler": "4.135.0"
   },
   "type": "module"

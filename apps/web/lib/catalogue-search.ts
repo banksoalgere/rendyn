@@ -38,13 +38,18 @@ export function getCatalogueFilters(parameters: SearchParameters): CatalogueFilt
   };
 }
 
-export function catalogueHref({ query, category, page }: CatalogueFilters): string {
+export function catalogueHref({ query, category, page }: CatalogueFilters, componentSlug?: string): string {
   const parameters = new URLSearchParams();
+  if (componentSlug) parameters.set('component', componentSlug);
   if (query.trim()) parameters.set('q', query.trim());
   if (category !== 'all') parameters.set('category', category);
   if (page > 1) parameters.set('page', String(page));
   const search = parameters.toString();
   return `/components${search ? `?${search}` : ''}`;
+}
+
+export function componentHref(publicSlug: string): string {
+  return catalogueHref({ query: '', category: 'all', page: 1 }, publicSlug);
 }
 
 function normalize(value: string): string {
@@ -58,7 +63,7 @@ function tokens(value: string): string[] {
 }
 
 // Normalize once per catalogue, rather than once per component on every keystroke.
-export function createCatalogueSearchIndex(components: CatalogueComponent[]) {
+export function createCatalogueSearchIndex<Component extends CatalogueComponent>(components: Component[]) {
   return components.map((component) => ({
     component,
     name: tokens(component.name),
@@ -68,7 +73,7 @@ export function createCatalogueSearchIndex(components: CatalogueComponent[]) {
   }));
 }
 
-type SearchIndex = ReturnType<typeof createCatalogueSearchIndex>;
+type SearchIndex<Component extends CatalogueComponent> = ReturnType<typeof createCatalogueSearchIndex<Component>>;
 const queryStopWords = new Set(['a', 'an', 'the', 'with', 'for', 'and', 'react', 'typescript', 'tailwind', 'css', 'ui', 'component']);
 
 function matchScore(words: string[], term: string, weight: number): number {
@@ -76,7 +81,7 @@ function matchScore(words: string[], term: string, weight: number): number {
   return term.length >= 3 && words.some((word) => word.startsWith(term)) ? weight / 2 : 0;
 }
 
-export function searchCatalogue(index: SearchIndex, query: string, category: CatalogueFilters['category']) {
+export function searchCatalogue<Component extends CatalogueComponent>(index: SearchIndex<Component>, query: string, category: CatalogueFilters['category']) {
   const terms = [...new Set(tokens(query.slice(0, MAX_SEARCH_LENGTH)).filter((term) => !queryStopWords.has(term)))];
   const candidates = index.filter(({ component }) => category === 'all' || component.category === category);
   if (terms.length === 0) return candidates.map(({ component }) => component);
@@ -99,7 +104,7 @@ export function searchCatalogue(index: SearchIndex, query: string, category: Cat
     .map(({ component }) => component);
 }
 
-export function getCataloguePage(index: SearchIndex, filters: CatalogueFilters) {
+export function getCataloguePage(index: SearchIndex<CatalogueComponent>, filters: CatalogueFilters) {
   const matches = searchCatalogue(index, filters.query, filters.category);
   const pageCount = Math.max(1, Math.ceil(matches.length / CATALOGUE_PAGE_SIZE));
   const page = Math.min(filters.page, pageCount);

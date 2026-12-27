@@ -5,7 +5,7 @@ import {
   MorphPopover,
   MorphPopoverContent,
   MorphPopoverTrigger,
-} from '@/components/motion/popover-morph';
+} from '../../components/motion/popover-morph';
 
 const resources = [
   { href: '/components', label: 'Component guide', detail: 'Browse components' },

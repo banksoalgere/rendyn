@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { EASE_OUT, SPRING_PANEL } from '@/lib/ease';
-import { PresenceGate } from '@/lib/presence-gate';
-import { cn } from '@/lib/utils';
+import { EASE_OUT, SPRING_PANEL } from '../../lib/ease';
+import { PresenceGate } from '../../lib/presence-gate';
+import { cn } from '../../lib/utils';
 
 export interface DrawerProps {
   open: boolean;

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { CodeExample } from './code-example';
 import Image from 'next/image';
 import styles from './mcp.module.css';
+import { endpoint } from './endpoint';
 
-const endpoint = 'https://mcp.rendyn.dev/mcp';
 const clients = [
   { id: 'claude-code', name: 'Claude Code', label: 'Run in your project terminal', code: `claude mcp add --transport http rendyn --scope project ${endpoint}`, next: 'Accept the project server, then open /mcp to log in and authorize Rendyn.', docs: 'https://code.claude.com/docs/en/mcp' },
   { id: 'cursor', name: 'Cursor', label: '.cursor/mcp.json', code: `{\n  "mcpServers": {\n    "rendyn": {\n      "url": "${endpoint}"\n    }\n  }\n}`, next: 'Merge this into your existing settings. Enable Rendyn in MCP settings and complete OAuth.', docs: 'https://cursor.com/docs/mcp' },

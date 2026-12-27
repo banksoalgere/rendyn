@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     url: '/guides/cursor-design',
     publishedTime: '2026-08-29T00:00:00+01:00',
-    modifiedTime: '2026-08-29T00:00:00+01:00',
+    modifiedTime: '2026-11-05T00:00:00Z',
   },
   twitter: {
     card: 'summary',
@@ -245,12 +245,13 @@ export default function CursorDesignGuide() {
               <div className={`${styles.asideCta} guide-callout`}>
                 <span>Rendyn</span>
                 <strong>From interface intent to production-ready source.</strong>
-                <a href="/login?next=%2Fapp%2Fmcp">Connect to MCP</a>
+                <a href="/mcp/setup">Connect to MCP</a>
               </div>
             </div>
           </aside>
 
           <div className={`${styles.articleBody} guide-reading-body`}>
+            <p>Use this workflow when an existing Cursor project needs clearer design direction and reusable project rules. For a website from the initial brief through page assembly, follow the <a href="/guides/how-to-build-a-good-looking-website-with-cursor">Cursor website build guide</a>. To choose a source repository first, compare <a href="/blog/best-cursor-templates">website starters</a>.</p>
             <p className={styles.lede}>
               Cursor can write polished front-end code. But code generation is only the last part of design.
               The harder work is deciding what the interface should prioritize, how it should feel, which patterns fit,
@@ -498,7 +499,7 @@ export default function CursorDesignGuide() {
         <p>Put the Cursor design workflow to work</p>
         <h2 id="final-cta-title">Give Cursor better<br />design context.</h2>
         <span>Rendyn helps Cursor find, compare, and implement polished interface components with the context to choose well.</span>
-        <div><a href="/components">Browse components <Arrow /></a><a href="/login?next=%2Fapp%2Fmcp">Connect to MCP</a></div>
+        <div><a href="/components">Browse components <Arrow /></a><a href="/mcp/setup">Connect to MCP</a></div>
       </section>
 
 

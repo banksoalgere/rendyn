@@ -4,7 +4,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { safeReturnTo } from '@/lib/auth/inputs';
 import { EMAIL_CODE_COOLDOWN, EMAIL_CODE_LENGTH, requestEmailCode, verifyEmailCode } from '@/lib/auth/email-code';
-import { EASE_OUT } from '@/lib/ease';
+import { signupMeasurementPath } from '@/lib/auth/signup-measurement';
+import { EASE_OUT } from '../../lib/ease';
+import { adsMeasurementAvailable, readAdsConsent } from '@/lib/google-ads';
 import { createClient } from '@/lib/supabase/client';
 import { GoogleSignInButton } from './google-sign-in-button';
 import styles from './auth.module.css';
@@ -66,7 +68,9 @@ export function EmailSignInForm({ configured, returnTo, title = 'Log in to Rendy
       const supabase = createClient();
       if (!supabase) throw new Error('Sign-in is temporarily unavailable.');
       await verifyEmailCode(supabase.auth, sentTo, code);
-      window.location.assign(safeReturnTo(returnTo));
+      const destination = safeReturnTo(returnTo);
+      const measureSignup = adsMeasurementAvailable() && readAdsConsent() === 'accepted';
+      window.location.assign(measureSignup ? signupMeasurementPath(destination) : destination);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'We couldn’t verify the code. Please try again.');
       busy.current = false;

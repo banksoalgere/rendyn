@@ -1,0 +1,121 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.card { display: block; min-width: 0; container-type: inline-size; }
+.cover {
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  background: #ecece7;
+  box-shadow: inset 0 0 0 1px #15171709;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  letter-spacing: -.03em;
+  font-weight: 570;
+  padding: 13px 1px 0;
+}
+.caption svg { flex: none; color: var(--soft); }
+.card:hover .caption { text-decoration: underline; text-underline-offset: 3px; }
+.cover:has(.deck) { background: #e3e5e3; }
+.deck { display: grid; place-items: center; }
+.deck i {
+  display: block;
+  grid-area: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  width: 31cqw;
+  aspect-ratio: .81;
+  border-radius: 3cqw;
+  border: 1.1cqw solid #fff;
+  box-shadow: 0 1cqw 3cqw #2c261d26, 0 .4cqw .5cqw #17100118;
+  transform: translate(-31%, 2%) rotate(-16deg);
+  transition: transform .35s;
+}
+.deck i:first-child { background-image: url('./architecture.webp'); }
+.deck i:nth-child(2) { background-image: url('./studio.webp'); transform: translate(31%, 0) rotate(15deg); }
+.deck i:last-child { background-image: url('./landscape.webp'); transform: translateY(-3%) rotate(-2deg); }
+.card:hover .deck i:first-child { transform: translate(-57%, 1%) rotate(-23deg); }
+.card:hover .deck i:nth-child(2) { transform: translate(57%, 0) rotate(21deg); }
+.toggle {
+  width: 35cqw;
+  border-radius: 20cqw;
+  padding: 1.3cqw;
+  background: linear-gradient(#f34e10, #ff6424);
+  box-shadow: inset 0 1cqw 1.8cqw #86280069, 0 .6cqw .6cqw white, 0 0 0 1cqw #d8d8d2, 0 .9cqw 1cqw .6cqw #fff;
+}
+.toggle::before {
+  content: '';
+  display: block;
+  width: 16cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #f6f5ed);
+  box-shadow: 0 .6cqw .5cqw #0002, 0 1cqw 1.9cqw #5b210060, inset 0 -.45cqw .5cqw #0002;
+  transform: translateX(16.4cqw);
+  transition: transform .32s cubic-bezier(.3,1.5,.6,1);
+}
+.card:hover .toggle::before { transform: none; }
+.cover:has(.gauge) { background: #262725; }
+.gauge { position: relative; width: 39cqw; color: #ff6328; }
+.gauge svg { transform: rotate(-90deg); transition: transform .4s; }
+.card:hover .gauge svg { transform: rotate(-55deg); }
+.gauge b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  align-items: baseline;
+  color: #fff;
+  font-size: 9cqw;
+  font-weight: 550;
+  letter-spacing: -.06em;
+}
+.gauge small { font-size: .56em; padding-left: .08em; }
+.cover:has(.prompt) { background: #e7e4fa; }
+.prompt, .activity {
+  border-radius: 4cqw;
+  background: white;
+  box-shadow: 0 1cqw 3cqw #18194b0e, 0 .4cqw .4cqw #18194b0a;
+  display: grid;
+  padding: 4cqw;
+  width: 77cqw;
+  font-size: 3.7cqw;
+  letter-spacing: -.02em;
+  gap: 7cqw;
+  transition: transform .25s;
+}
+.prompt > span, .activity > span { display: flex; align-items: center; gap: 1cqw; }
+.prompt > span:first-child { color: #858793; }
+.prompt > span span { margin-left: auto; font-size: 3.15cqw; }
+.prompt svg:last-child { padding: 1cqw; background: #181a27; border-radius: 50%; color: white; margin-left: 1cqw; }
+.card:hover :is(.prompt, .activity) { transform: translateY(-1.5cqw); }
+.cover:has(.activity) { background: #dcece7; }
+.activity { width: auto; gap: 3cqw; }
+.activity > span { gap: 2.5cqw; }
+.activity svg { color: teal; }
+.cover:has(.stars) { background: #f6eaca; }
+.stars { display: flex; color: #ffa10c; background: white; padding: 4cqw 5cqw; gap: 1.65cqw; border-radius: 10cqw; box-shadow: 0 1cqw 3cqw #4e3f0f12; }
+.stars svg { width: 7cqw; height: 7cqw; }
+.stars svg:last-child { color: #ddd; }
+.card:hover .stars svg:last-child { color: inherit; }
+[data-concept="garden"] .cover:has(.deck) { background: #f5e5da; }
+[data-concept="garden"] .cover:has(.gauge) { background: #dae6f9; }
+[data-concept="garden"] .gauge, [data-concept="garden"] .gauge b { color: var(--accent); }
+[data-concept="garden"] .toggle { background: #334bc4; }
+@media (max-width: 950px) {
+  .caption { font-size: 14px; }
+  .grid { gap: 22px 14px; }
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { width: 100%; max-width: 490px; margin: auto; }
+  .caption { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card *, .toggle::before { transition: none; }
+}

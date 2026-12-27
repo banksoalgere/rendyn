@@ -16,6 +16,7 @@ export interface MorphingModalProps {
   onClose: () => void;
   children: ReactNode;
   /** "bottom" anchors to the viewport bottom (mobile-like). "center" centers vertically. */
+  ariaLabel?: string;
   placement?: "bottom" | "center";
   className?: string;
 }
@@ -24,9 +25,11 @@ export function MorphingModal({
   viewId,
   onClose,
   children,
+  ariaLabel = "Options",
   placement = "bottom",
   className,
 }: MorphingModalProps) {
+  const panel = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLSpanElement>(null);
   const open = viewId !== null;
   const reduce = useReducedMotion();
@@ -37,12 +40,20 @@ export function MorphingModal({
     if (!open) return;
     const body = anchor.current?.ownerDocument.body;
     if (!body) return;
+    const previousFocus = body.ownerDocument.activeElement as HTMLElement | null;
     const prev = body.style.overflow;
     body.style.overflow = "hidden";
     return () => {
       body.style.overflow = prev;
+      previousFocus?.focus?.({ preventScroll: true });
     };
   }, [open]);
+
+  // Changing views can unmount the focused button. Keep keyboard events
+  // inside the dialog even when it lives in a different document.
+  useEffect(() => {
+    if (viewId !== null) panel.current?.focus({ preventScroll: true });
+  }, [viewId]);
 
   // Mounted only while open, and while open the chrome is two fixed siblings
   // rather than one wrapper: the backdrop spans the viewport edges but carries
@@ -60,6 +71,7 @@ export function MorphingModal({
           {({ gate }) => (
             <motion.button
               type="button"
+              tabIndex={-1}
               aria-label="Close modal"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -87,6 +99,28 @@ export function MorphingModal({
             >
               <motion.div
                 key="panel"
+                ref={panel}
+                role="dialog"
+                aria-modal="true"
+                aria-label={ariaLabel}
+                tabIndex={-1}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    onClose();
+                  } else if (event.key === "Tab") {
+                    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+                      'button:enabled, a[href], input:enabled, select:enabled, textarea:enabled, [tabindex="0"]'
+                    )).filter(item => !item.closest("[inert]"));
+                    const first = items[0];
+                    const last = items[items.length - 1];
+                    if (!first || event.target === event.currentTarget ||
+                        event.target === (event.shiftKey ? first : last)) {
+                      event.preventDefault();
+                      (event.shiftKey ? last : first)?.focus();
+                    }
+                  }
+                }}
                 layout
                 initial={{ opacity: 0, y: enterY, scale: enterScale }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}

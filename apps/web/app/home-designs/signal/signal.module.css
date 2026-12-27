@@ -1,0 +1,110 @@
+.hero, .clients, .example { width: var(--width); margin-inline: auto; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.copy { z-index: 1; padding-block: 68px; }
+.copy h1 {
+  font-size: clamp(48px, 5.95vw, 86px);
+  font-weight: 525;
+  line-height: 1.01;
+  letter-spacing: -.074em;
+  margin-left: -.035em;
+}
+.copy h1 span {
+  background: linear-gradient(105deg, #aacbff 3%, #96b1ff 48%, #c9b4ff 88%);
+  background-clip: text;
+  color: transparent;
+}
+.copy p {
+  margin-block: 28px 34px;
+  width: min(445px, 90%);
+  font-size: clamp(17px, 1.36vw, 20px);
+  letter-spacing: -.023em;
+  line-height: 1.56;
+  color: var(--soft);
+}
+.actions, .actions a, .actions button, .controls, .controls button,
+.clients, .clients span, .example a, .prompt button {
+  display: flex;
+  align-items: center;
+}
+.actions { gap: 14px; flex-wrap: wrap; }
+.actions a, .actions button, .prompt button {
+  min-height: 50px;
+  gap: 10px;
+  padding: 0 20px;
+  border-radius: 32px;
+  font-size: 15px;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+.actions a { background: #f3f6ff; color: #0c101a; gap: 17px; }
+.actions a:hover { background: #d2dffc; }
+.actions button, .prompt button { border: 1px solid #ffffff40; }
+.actions button { min-width: 173px; justify-content: center; }
+.actions button:hover, .prompt button:hover, .controls button:hover { background: #ffffff18; }
+.hero textarea, .prompt textarea { width: min(100%, 280px); background: #181e2d; font: 14px var(--mono); padding: 9px; }
+.sculpture {
+  position: relative;
+  height: clamp(520px, 46.5vw, 660px);
+  display: grid;
+  place-items: center;
+}
+.sculpture::before {
+  position: absolute;
+  content: '';
+  inset: -20% -45%;
+  background: radial-gradient(closest-side, #16256d80, #09225744 50%, transparent),
+    radial-gradient(closest-side at 65% 43%, #331b8d52, transparent);
+  pointer-events: none;
+}
+.sculpture canvas {
+  position: absolute;
+  width: min(106%, 630px);
+  margin-top: -52px;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.controls { gap: 13px; position: absolute; bottom: 20px; }
+.controls span { font: 11px var(--mono); letter-spacing: .055em; text-transform: uppercase; color: var(--soft); text-align: center; min-width: 108px; }
+.controls button { justify-content: center; width: 36px; height: 36px; border: 1px solid #ffffff36; border-radius: 50%; }
+.clients {
+  position: relative;
+  justify-content: space-evenly;
+  border-block: 1px solid var(--edge);
+  padding: 42px 0;
+  gap: 14px;
+}
+.clients h2 { font-size: 16px; color: var(--soft); letter-spacing: -.02em; }
+.clients span { gap: 11px; font-weight: 590; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.05em; }
+.clients img { height: 1.18em; width: 1.18em; object-fit: contain; filter: brightness(0) invert(1); }
+.example { display: grid; grid-template-columns: 2fr 3fr; gap: 36px; padding-block: 86px; }
+.example h2 { font-size: clamp(28px, 2.8vw, 41px); font-weight: 520; letter-spacing: -.055em; }
+.example a { font-size: 16px; gap: 12px; color: var(--accent); margin-top: 15px; width: fit-content; }
+.example a:hover { text-decoration: underline; }
+.prompt { padding: 28px; border-radius: 20px; border: 1px solid var(--edge); background: #ffffff06; }
+.prompt p { font: 15px/1.7 var(--mono); color: #cad3eb; margin-bottom: 22px; }
+.prompt button { padding-inline: 17px; min-height: 40px; font-size: 14px; font-weight: 500; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .actions { gap: 10px; }
+  .actions a, .actions button { padding-inline: 13px; min-width: auto; gap: 8px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .copy { padding: 48px 0 0; }
+  .copy h1 { font-size: min(12.35vw, 71px); }
+  .copy p { width: min(100%, 450px); margin: 21px 0 25px; font-size: 16px; }
+  .actions { gap: 9px; }
+  .actions a, .actions button { min-height: 46px; font-size: 13px; gap: 8px; padding-inline: 15px; min-width: auto; }
+  .sculpture { height: min(111vw, 540px); }
+  .sculpture canvas { width: min(99vw, 490px); }
+  .controls { bottom: 17px; }
+  .clients { padding: 28px 0; justify-content: space-around; flex-wrap: wrap; gap: 16px 8px; }
+  .clients h2 { width: 100%; font-size: 13px; text-align: center; }
+  .clients span { font-size: clamp(14px, 3.95vw, 20px); gap: 5px; }
+  .example { grid-template-columns: 1fr; gap: 24px; padding-block: 42px; }
+  .prompt { padding: 20px; }
+  .prompt p { font-size: 14px; }
+}
+@media (max-width: 370px) {
+  .actions a, .actions button { font-size: 12px; padding-inline: 10px; gap: 4px; }
+}
