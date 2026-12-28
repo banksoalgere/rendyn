@@ -4,25 +4,40 @@
 
 :root {
   color-scheme: light;
-  --ink: #202124;
-  --muted: #65666e;
-  --line: #e6e6ea;
-  --paper: #ffffff;
-  --card: #ffffff;
-  --green: #d9fbe5;
-  --purple: #dfdfe1;
-  --purple-deep: #34383e;
-  --mint: #f4f4f4;
-  --accent: #202124;
-  --peach: #ffd9cb;
-  --yellow: #ffcf4a;
-  --surface-subtle: #f8f8fa;
-  --surface-raised: #f0f0f3;
-  --line-strong: #cfcfd6;
-  --button-bg: #202124;
-  --button-ink: #ffffff;
-  --button-hover: #3b3b43;
-  --strong-surface: #eeeef2;
+  /* Play Date. Preview documents have a separate stylesheet. */
+  --ink: #26162a;
+  --muted: #564056;
+  --paper: #fff9ef;
+  --card: #fff;
+  --pink: #ffccdf;
+  --lilac: #c9baff;
+  --lime: #87e8a0;
+  --sky: #a2d9ff;
+  --tangerine: #ffad83;
+  --rose: #fda4c9;
+  --yellow: #ffdd36;
+  --line: #26162a30;
+  --line-strong: #745f74;
+  --frame: 2px solid var(--ink);
+  --panel-shadow: 4px 5px 0 var(--ink);
+  --button-shadow: 3px 3px 0 var(--ink);
+  --radius: 22px;
+  --green: #dbf8e1;
+  --purple: var(--lilac);
+  --purple-deep: var(--ink);
+  --mint: #ebe5ff;
+  --accent: #5632a4;
+  --peach: #ffe4d5;
+  --surface-subtle: #fff4e1;
+  --surface-raised: #f0eaff;
+  --button-bg: var(--yellow);
+  --button-ink: var(--ink);
+  --button-hover: #ffcb43;
+  --strong-surface: var(--lilac);
+  --docs-ink: var(--ink);
+  --docs-muted: var(--muted);
+  --docs-line: var(--line);
+  --docs-panel: var(--card);
   --positive: #31704b;
   --positive-bg: #e9f5ed;
   --negative: #8a3f34;
@@ -31,12 +46,13 @@
   --warning-bg: #fff5e8;
   --shell-nav: transparent;
   --shell-nav-border: transparent;
-  --shell-nav-hover: var(--surface-subtle);
-  --shell-nav-active: var(--surface-raised);
-  --shell-button: var(--button-bg);
-  --shell-button-border: var(--button-bg);
-  --shell-button-ink: var(--button-ink);
-  --shell-footer: var(--surface-subtle);
+  --shell-nav-hover: #26162a10;
+  --shell-nav-active: #26162a16;
+  --shell-button: var(--ink);
+  --shell-button-border: var(--ink);
+  --shell-button-ink: var(--pink);
+  --shell-button-hover: #49304d;
+  --shell-footer: var(--paper);
 }
 
 * { box-sizing: border-box; }
@@ -126,37 +142,37 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .mobile-menu__trigger:hover { background: var(--surface-subtle); }
 .mobile-menu__trigger:focus-visible, .mobile-menu__drawer a:focus-visible, .mobile-menu__drawer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .mobile-menu__backdrop { background: #20212440 !important; backdrop-filter: blur(3px); z-index: 100 !important; }
-.mobile-menu__drawer { background: var(--paper) !important; border: 1px solid var(--line) !important; border-radius: 20px; bottom: auto !important; box-shadow: 0 24px 80px #20212426 !important; height: auto; max-height: calc(100dvh - 24px); max-width: calc(100vw - 24px) !important; overflow: hidden; right: 12px !important; top: 12px !important; width: 380px !important; z-index: 101 !important; }
-.mobile-menu__header { align-items: center; display: flex; flex: 0 0 auto; justify-content: space-between; padding: 16px 18px 14px 22px; }
+.mobile-menu__drawer { background: var(--paper) !important; border: var(--frame) !important; border-radius: 20px; bottom: auto !important; box-shadow: var(--panel-shadow) !important; height: auto; max-height: calc(100dvh - 24px); max-width: calc(100vw - 24px) !important; overflow: hidden; right: 12px !important; top: 12px !important; width: 380px !important; z-index: 101 !important; }
+.mobile-menu__header { background: var(--pink); border-bottom: var(--frame); align-items: center; display: flex; flex: 0 0 auto; justify-content: space-between; padding: 16px 18px 14px 22px; }
 .mobile-menu__header .brand { font-size: 22px; font-weight: 650; gap: 9px; }
 .mobile-menu__header .brand-mark { height: 28px; width: 28px; }
 .mobile-menu__header button { align-items: center; appearance: none; background: var(--surface-subtle); border: 0; border-radius: 50%; color: var(--ink); cursor: pointer; display: inline-flex; height: 44px; justify-content: center; width: 44px; }
 .mobile-menu__header button:hover { background: var(--surface-raised); }
 .mobile-menu__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px; scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
 .mobile-menu__links { display: grid; gap: 4px; }
-.mobile-menu__links a { align-items: center; border-radius: 12px; display: flex; font-size: 25px; font-weight: 500; letter-spacing: -.04em; line-height: 1.2; min-height: 56px; padding: 14px 16px; }
-.mobile-menu__links a:hover, .mobile-menu__links a[aria-current='page'] { background: var(--surface-subtle); }
+.mobile-menu__links a { align-items: center; border-radius: 12px; display: flex; font-size: 25px; font-weight: 780; letter-spacing: -.04em; line-height: 1.2; min-height: 56px; padding: 14px 16px; }
+.mobile-menu__links a:hover, .mobile-menu__links a[aria-current='page'] { background: var(--mint); }
 .mobile-menu__actions { display: grid; flex: 0 0 auto; gap: 6px; padding: 20px 22px max(14px, env(safe-area-inset-bottom)); }
-.mobile-menu__actions .button { border-radius: 10px; font-size: 14px; gap: 12px; min-height: 48px; }
+.mobile-menu__actions .button { border-radius: 50px; font-size: 14px; gap: 12px; min-height: 48px; }
 .mobile-menu__sign-in { align-items: center; color: var(--muted); display: flex; font-size: 13px; justify-content: center; min-height: 44px; }
 .mobile-menu__sign-in:hover { color: var(--ink); }
 .button {
   align-items: center;
   background: var(--button-bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border: var(--frame);
+  border-radius: 50px;
   color: var(--button-ink);
   display: inline-flex;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 650;
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
   transition: transform 160ms ease, box-shadow 160ms ease;
-  border-color: transparent;
+  box-shadow: var(--button-shadow);
   gap: 14px;
 }
-.button:hover { box-shadow: 0 8px 22px rgba(29,29,27,.14); transform: translateY(-1px); background: var(--button-hover); }
+.button:hover { box-shadow: var(--panel-shadow); transform: translateY(-1px); background: var(--button-hover); }
 .button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .button--small { border-radius: 6px; min-height: 34px; padding-inline: 15px; }
 .button--secondary { background: var(--surface-subtle); border-color: var(--line); color: var(--ink); }

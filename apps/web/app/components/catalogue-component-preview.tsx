@@ -8,8 +8,6 @@ import styles from './component-preview.module.css';
 // These demos have been verified across documents. Other catalogue demos keep
 // their own runtime, including integrations that depend on their window globals.
 const loaders: Record<string, () => Promise<ComponentType>> = {
-  'magicui-animated-beam': () => import('../../../preview/vendor-root/components/external-previews/magicui/upstream/animated-beam-demo').then(module => module.default),
-  'magicui-globe': () => import('../../../preview/vendor-root/components/external-previews/magicui/upstream/globe-demo').then(module => module.default),
   tabs: () => import('../../../preview/vendor-root/components/previews/motion/tabs.preview').then(module => module.TabsPreview),
   'morphing-modal': () => import('../../../preview/vendor-root/components/previews/motion/morphing-modal.preview').then(module => module.MorphingModalPreview),
 };

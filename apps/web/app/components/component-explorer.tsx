@@ -6,6 +6,7 @@ import {
   searchCatalogue, MAX_SEARCH_LENGTH, type CatalogueComponent, type CatalogueFilters,
 } from '../../lib/catalogue-search';
 import { trackSearch } from '../../lib/analytics';
+import { Sticker } from './play-date-stickers';
 import { CatalogueBrowser } from './catalogue-browser';
 import styles from './components.module.css';
 
@@ -82,7 +83,7 @@ export function ComponentExplorer({
   return (
     <section className={styles.explorer} aria-label="Interactive component catalogue" ref={explorerRef}>
       <div className={styles.controlBar}>
-        <h1 className={styles.libraryTitle}>Component library</h1>
+        <h1 className={styles.libraryTitle}><Sticker name="cursor" />Component library</h1>
         <form action="/components" method="get" role="search" className={styles.search} onSubmit={(event) => event.preventDefault()}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
           <label className={styles.visuallyHidden} htmlFor="component-search">Search components</label>

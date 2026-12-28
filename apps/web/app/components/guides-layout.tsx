@@ -6,7 +6,7 @@ import styles from './guides.module.css';
 export function GuidesLayout({ children }: { children: ReactNode }) {
   return (
     <div className={styles.page}>
-      <SiteHeader />
+      <SiteHeader activeSection="guides" />
       <div className={styles.articles}>{children}</div>
       <SiteFooter />
     </div>

@@ -1,21 +1,9 @@
 .page {
-  --ink: #26162a;
-  --paper: #ffccdf;
   --muted: #4f344b;
-  --accent: #5632a4;
-  --yellow: #ffdd36;
-  --shell-nav-active: #26162a16;
-  --shell-nav-hover: #26162a10;
-  --shell-button: var(--ink);
-  --shell-button-border: var(--ink);
-  --shell-button-ink: var(--paper);
-  --shell-footer: #fff9ef;
-  --line: #26162a27;
-  background: var(--paper);
+  background: var(--pink);
   color: var(--ink);
   overflow: clip;
 }
-.page > header > div > a:last-of-type { border-radius: 50px; }
 .page :is(a,button):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .hero {
   position: relative;
@@ -62,7 +50,7 @@
   background: var(--yellow);
   font-weight: 650;
   font-size: 15px;
-  border: 2px solid;
+  border: var(--frame);
   border-radius: 50px;
   box-shadow: 3px 4px;
   transition: transform .18s, box-shadow .18s;
@@ -93,11 +81,11 @@
 .heading a:hover, .card a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
 .card {
-  border: 2px solid;
-  border-radius: 23px;
+  border: var(--frame);
+  border-radius: var(--radius);
   overflow: hidden;
   background: #fafafa;
-  box-shadow: 4px 5px;
+  box-shadow: var(--panel-shadow);
 }
 .card h3 {
   margin: 0;
@@ -105,13 +93,13 @@
   font-size: 18px;
   letter-spacing: -.035em;
   border-bottom: 2px solid;
-  background: #c9baff;
+  background: var(--lilac);
 }
-.card:nth-child(2) h3 { background: #87e8a0; }
+.card:nth-child(2) h3 { background: var(--lime); }
 .card:nth-child(3) h3 { background: #ffdf5e; }
-.card:nth-child(4) h3 { background: #ffad83; }
-.card:nth-child(5) h3 { background: #a2d9ff; }
-.card:nth-child(6) h3 { background: #fda4c9; }
+.card:nth-child(4) h3 { background: var(--tangerine); }
+.card:nth-child(5) h3 { background: var(--sky); }
+.card:nth-child(6) h3 { background: var(--rose); }
 .card a { padding: 15px 20px; justify-content: space-between; }
 .card a:focus-visible { outline-offset: -5px; }
 .preview { height: 282px; }
@@ -127,8 +115,8 @@
 .connect {
   text-align: center;
   padding: clamp(48px, 6vw, 88px) 20px;
-  background: #c9baff;
-  border-block: 2px solid;
+  background: var(--lilac);
+  border-top: var(--frame);
 }
 .connect p { margin: 20px auto 28px; }
 .connect .button { margin: auto; }

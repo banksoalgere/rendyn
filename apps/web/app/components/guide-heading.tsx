@@ -1,3 +1,4 @@
+import { Sticker } from './play-date-stickers';
 import { guides } from '../../lib/guides';
 import styles from './guides.module.css';
 
@@ -5,9 +6,13 @@ export function GuideHeading({ slug, id = 'guide-title' }: { slug: string; id?: 
   const guide = guides.find((entry) => entry.slug === slug);
   if (!guide) throw new Error(`Unknown guide: ${slug}`);
 
+  const blog = guide.href.startsWith('/blog/');
   return (
     <div className={styles.heading}>
-      <a className={styles.back} href="/guides"><span aria-hidden="true">←</span> All guides</a>
+      <Sticker name={blog ? 'star' : 'window'} className={styles.illustration} />
+      <a className={styles.back} href={blog ? '/blog' : '/guides'}>
+        <span aria-hidden="true">←</span> All {blog ? 'articles' : 'guides'}
+      </a>
       <div className={styles.meta}><span>{guide.category}</span><span>{guide.readTime}</span></div>
       <h1 id={id}>{guide.title}</h1>
       <p>{guide.description}</p>

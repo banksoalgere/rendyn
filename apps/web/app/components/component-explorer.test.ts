@@ -69,6 +69,7 @@ describe('initial catalogue rendering', () => {
 
     expect(html).toContain('/component-preview/030?embed=1');
     expect(html).toContain('Demo 29 interactive preview');
+    expect(html).toContain('href="/app/components/demo-29#component-code"');
     expect(html).not.toContain('Loading component code');
   });
 

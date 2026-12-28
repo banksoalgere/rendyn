@@ -69,23 +69,23 @@ export function CatalogueBrowser({ components, selection, action }: {
           select('file-tree');
         })}>Built with Rendyn File Tree ↗</a>
       </aside>
-      {selection ? (
-        <div className={styles.canvas} id="preview">
-          <ComponentPreview key={selected.previewId} component={selected} />
-        </div>
-      ) : <section className={styles.detail} aria-label="Selected component">
+      <section className={styles.detail} aria-label="Selected component">
         <header className={styles.toolbar}>
-          <div><span>{getComponentUsage(selected)} /</span><h2>{selected.displayName ?? selected.name}</h2></div>
-          {action?.(selected)}
+          <div><span>{getComponentUsage(selected)}</span><h2>{selected.displayName ?? selected.name}</h2></div>
+          {selection
+            ? <a href={`/app/components/${selected.publicSlug}#component-code`}>View code ↗</a>
+            : action?.(selected)}
         </header>
-        <div className={styles.canvas}>
-          <CatalogueComponentPreview key={selected.previewId} component={selected} />
+        <div className={styles.canvas} id="preview">
+          {selection
+            ? <ComponentPreview key={selected.previewId} component={selected} />
+            : <CatalogueComponentPreview key={selected.previewId} component={selected} />}
         </div>
-        <footer className={styles.description}>
+        {!selection && <footer className={styles.description}>
           <p>{selected.description}</p>
           <a href={`/app/components/${selected.publicSlug}`}>Open component details →</a>
-        </footer>
-      </section>}
+        </footer>}
+      </section>
     </div>
   );
 }

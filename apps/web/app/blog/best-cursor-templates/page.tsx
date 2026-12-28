@@ -679,7 +679,7 @@ export default function BestCursorTemplatesPage() {
           </div>
         </article>
 
-        <section className="cursor-templates-final-cta grid-field" aria-labelledby="article-cta-title">
+        <section className="cursor-templates-final-cta grid-field guide-end" aria-labelledby="article-cta-title">
           <div>
             <p>From template to product</p>
             <h2 id="article-cta-title">Your starter has structure.<br />Give it better taste.</h2>

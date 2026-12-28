@@ -113,3 +113,44 @@
 @media (max-width: 800px) { .shell { width: calc(100% - 40px); } .hero { grid-template-columns: 1fr; padding-block: 46px; gap: 36px; } .hero h1 { font-size: 60px; } .heroVisual { max-width: 600px; width: 100%; margin-inline: auto; } .section { padding-block: 46px; } .sectionHeading { align-items: start; flex-direction: column; gap: 12px; } .sectionHeading > p { max-width: none; } .walkthrough, .exampleGrid { grid-template-columns: 1fr; gap: 30px; } .stepVisual { height: auto; aspect-ratio: 360 / 220; } .searchVisual, .filesVisual { padding: 30px; } .step p { max-width: none; } .exampleGrid { gap: 20px; } .exampleCard { display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .exampleCopy { padding: 20px; } .exampleCopy h3 { font-size: 20px; margin-bottom: 18px; } .exampleArt { height: 100%; background: #f1f2f3; display: grid; align-items: center; } .connectSection, .twoColumns { grid-template-columns: 1fr; } .finalCta { padding: 36px 28px; margin-block: 40px 50px; } .ctaSymbol { right: -100px; opacity: .6; } }
 @media (max-width: 430px) { .hero h1 { font-size: 51px; } .lead { font-size: 16px; } .hero .eyebrow { font-size: 9px; } .agentStrip { gap: 15px; } .contents { gap: 14px 22px; } .toolGrid { gap: 12px; } .toolCard { padding: 18px 14px; } .toolCard h3 { font-size: 16px; } .toolCard p { min-height: 90px; } .toolCard code { font-size: 9px; } .exampleCard { grid-template-columns: 1fr; } .exampleCopy h3 { max-width: none; } .setupCard { padding: 20px; } .clientLinks { gap: 6px; } .clientLinks button { padding: 9px; font-size: 11px; } .clientLinks img { width: 19px; height: 19px; } }
 @media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; } :global(html):has(.page) { scroll-behavior: auto; } }
+
+/* Shared by public setup, Claude instructions, and the signed-in workspace. */
+.setupCard, .codeExample {
+  border: var(--frame);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--panel-shadow);
+  color: var(--ink);
+}
+.setupCard h3 { font-size: 24px; font-weight: 780; letter-spacing: -.04em; }
+.setupCard p { font-size: 15px; line-height: 1.65; }
+.setupCard .codeExample { box-shadow: none; border-radius: 14px; }
+.codeExample figcaption { font-weight: 700; font-size: 14px; background: var(--lilac); color: var(--ink); border-bottom: var(--frame); }
+.setupCard .codeExample figcaption { background: var(--sky); }
+.codeExample button, .clientLinks button {
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 40px;
+  border: var(--frame);
+  border-radius: 50px;
+  background: white;
+  color: var(--ink);
+}
+.codeExample button { padding-inline: 16px; background: var(--yellow); }
+.codeExample button:hover { background: var(--button-hover); }
+.clientLinks button:hover { background: var(--mint); }
+.clientLinks button[aria-pressed=true] { border-color: var(--ink); background: var(--yellow); box-shadow: 2px 2px var(--ink); color: var(--ink); }
+.codeExample pre { padding: 20px 16px 30px; font-size: 14px; white-space: pre-wrap; }
+.codeExample pre code { overflow-wrap: anywhere; }
+.copyStatus, .connectionSteps { font-size: 12px; }
+.connectionSteps b { background: var(--pink); color: var(--ink); font-weight: 700; }
+@media (max-width: 550px) {
+  .setupCard { padding: 18px 14px; }
+  .clientLinks { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 22px; }
+  .clientLinks button { font-size: 13px; padding: 8px 6px; justify-content: center; }
+  .clientLinks button:first-child { grid-column: 1 / -1; }
+  .codeExample pre { padding-inline: 12px; font-size: 13px; }
+  .codeExample figcaption { overflow-wrap: anywhere; padding: 8px 10px; font-size: 13px; }
+  .connectionSteps { flex-direction: column; align-items: start; }
+  .connectionSteps i { display: none; }
+}

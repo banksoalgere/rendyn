@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Vinext's next/link shim breaks hydrated navigation on this auth boundary. */
 import { BrandMark } from '@/app/components/brand-mark';
 import '../globals.css';
+import { Sticker } from '../components/play-date-stickers';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { firstQueryValue, safeReturnTo } from '@/lib/auth/inputs';
@@ -51,6 +52,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className={styles.loginPage}>
       <section className={styles.loginCard} aria-labelledby="login-title">
+        <Sticker className={styles.star} name="star" />
+        <Sticker className={styles.cursor} name="cursor" />
         <a className={styles.loginBrand} href="/" aria-label="Rendyn home">
           <BrandMark className={styles.loginBrandMark} />
           <span>Rendyn</span>

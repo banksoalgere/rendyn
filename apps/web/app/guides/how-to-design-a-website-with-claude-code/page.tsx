@@ -431,7 +431,7 @@ export default function ClaudeCodeWebsiteDesignGuide() {
           </aside>
         </div>
 
-        <section className="article-bottom-cta grid-field">
+        <section className="article-bottom-cta grid-field guide-end">
           <div>
             <p className="eyebrow">Your next Claude Code frontend</p>
             <h2>Start with better<br />building blocks.</h2>
