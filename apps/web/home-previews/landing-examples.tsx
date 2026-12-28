@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Braces, Eye, type LucideIcon } from 'lucide-react';
-import { useRef, useState, type Ref } from 'react';
+import { useRef, useState, type ComponentProps, type Ref } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { AnimatedBeam } from '../../preview/vendor-root/components/magicui/animated-beam';
 import { Globe } from '../../preview/vendor-root/components/magicui/globe';
@@ -62,8 +62,35 @@ export function LandingBeam() {
   );
 }
 
+const globeConfig: NonNullable<ComponentProps<typeof Globe>['config']> = {
+  width: 480,
+  height: 480,
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0.3,
+  dark: 1,
+  diffuse: 1.3,
+  mapSamples: 14000,
+  mapBrightness: 5,
+  baseColor: [0.23, 0.33, 0.93],
+  markerColor: [1, 0.58, 0.08],
+  glowColor: [0.6, 0.75, 1],
+  markers: [
+    { location: [35.7, 139.7], size: 0.07 },
+    { location: [51.5, -0.1], size: 0.08 },
+    { location: [-23.6, -46.6], size: 0.08 },
+    { location: [40.7, -74], size: 0.08 },
+    { location: [-33.9, 151.2], size: 0.07 },
+  ],
+  onRender: () => {},
+};
+
 export function LandingGlobe() {
-  return <div className="relative" style={{ width: 'min(172px, 90vw, 75vh)', aspectRatio: 1 }}><Globe /></div>;
+  return (
+    <div className="relative" style={{ width: 'min(240px, 78vw, 80vh)', aspectRatio: 1 }}>
+      <Globe config={globeConfig} />
+    </div>
+  );
 }
 
 export function LandingModal() {

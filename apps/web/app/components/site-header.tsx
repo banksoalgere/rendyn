@@ -5,6 +5,8 @@ import styles from './site-shell.module.css';
 const navigation = [
   { href: '/', id: 'product', label: 'Overview' },
   { href: '/components', id: 'catalogue', label: 'Components' },
+  { href: '/guides', id: 'guides', label: 'Guides' },
+  { href: '/pricing', id: 'pricing', label: 'Pricing' },
 ] as const;
 
 type NavigationId = (typeof navigation)[number]['id'];

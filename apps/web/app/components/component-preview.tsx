@@ -21,12 +21,13 @@ export interface ComponentPreviewProps {
   example?: string;
   dark?: boolean;
   priority?: boolean;
+  poster?: string;
   compact?: boolean;
   compactContent?: ReactNode;
 }
 
 /** One isolated, automatically interactive preview for every catalogue surface. */
-export function ComponentPreview({ component, size = 'full', example, dark = false, priority = false, compact = false, compactContent }: ComponentPreviewProps) {
+export function ComponentPreview({ component, size = 'full', example, dark = false, priority = false, poster, compact = false, compactContent }: ComponentPreviewProps) {
   const container = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const visible = useRef(true);
@@ -38,6 +39,7 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
   const source = `/component-preview/${encodeURIComponent(component.previewId)}?embed=1${example ? `&example=${encodeURIComponent(example)}` : ''}${dark ? '&theme=dark' : ''}`;
   const ready = active && readySource === source;
   const useCompact = Boolean(compact && previewDocument && homePreviewIds.has(component.previewId));
+  const showPoster = poster && !ready && !dark;
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
 
   const requestReadiness = useCallback(() => {
@@ -142,7 +144,11 @@ export function ComponentPreview({ component, size = 'full', example, dark = fal
       ref={container}
       style={size !== 'full' ? { '--preview-scale': scale } as CSSProperties : undefined}
     >
-      {active && !ready && (
+      {showPoster && (
+        // eslint-disable-next-line @next/next/no-img-element -- Static local preview while the isolated frame mounts.
+        <img alt="" className={styles.poster} loading="lazy" src={poster} />
+      )}
+      {active && !ready && !showPoster && (
         <span className={styles.loading} role="status" aria-label={`Loading ${component.displayName ?? component.name}`}>
           <span aria-hidden="true" />
         </span>
